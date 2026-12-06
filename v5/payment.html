@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pembayaran — Renas Tour</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="tours">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="sage-hero" style="padding: 48px 0 42px;">
+      <div class="container">
+        <div class="story-kicker">Pembayaran</div>
+        <h1>Selesaikan <span class="journal-italic" style="color: var(--terracotta);">Pemesanan</span> Anda</h1>
+        <p>Lengkapi data pemesan dan pilih metode pembayaran untuk mengamankan kursi perjalanan Anda.</p>
+      </div>
+    </section>
+
+    <section class="section pay-section">
+      <div class="container">
+        <div class="pay-layout">
+          <!-- Left: Form -->
+          <form id="v4-pay-form" class="pay-form-card">
+            <h2 class="pay-heading">Data Pemesan</h2>
+            <p class="pay-sub">
+              E-voucher dan panduan perjalanan akan dikirim ke email dan WhatsApp Anda.
+            </p>
+
+            <div class="pay-form-grid">
+              <div class="pay-field pay-field-full">
+                <label for="v4-name">Nama Lengkap (Sesuai Paspor)</label>
+                <input type="text" id="v4-name" class="v4-input" placeholder="Contoh: Rina Kartika Sari" required />
+              </div>
+              <div class="pay-field">
+                <label for="v4-email">Email</label>
+                <input type="email" id="v4-email" class="v4-input" placeholder="nama@email.com" required />
+              </div>
+              <div class="pay-field">
+                <label for="v4-phone">Nomor WhatsApp</label>
+                <input type="tel" id="v4-phone" class="v4-input" placeholder="0812-xxxx-xxxx" required />
+              </div>
+              <div class="pay-field pay-field-full">
+                <label for="v4-note">Catatan Khusus (Opsional)</label>
+                <input type="text" id="v4-note" class="v4-input" placeholder="Permintaan kamar berdampingan atau preferensi menu" />
+              </div>
+            </div>
+
+            <hr class="pay-divider" />
+
+            <h2 class="pay-heading" style="margin-bottom: 16px;">Metode Pembayaran</h2>
+            <div class="pay-method-grid">
+              <label class="pay-method-option">
+                <input type="radio" name="v4-pay" value="BCA Virtual Account" checked />
+                <span><strong>BCA Virtual Account</strong><small>Verifikasi otomatis</small></span>
+              </label>
+              <label class="pay-method-option">
+                <input type="radio" name="v4-pay" value="Mandiri Virtual Account" />
+                <span><strong>Mandiri Virtual Account</strong><small>Livin' &amp; ATM</small></span>
+              </label>
+              <label class="pay-method-option">
+                <input type="radio" name="v4-pay" value="QRIS" />
+                <span><strong>QRIS</strong><small>Bank &amp; E-Wallet</small></span>
+              </label>
+              <label class="pay-method-option">
+                <input type="radio" name="v4-pay" value="Kartu Kredit Visa / Mastercard" />
+                <span><strong>Kartu Kredit</strong><small>Visa &amp; Mastercard</small></span>
+              </label>
+            </div>
+
+            <div class="pay-actions">
+              <button type="submit" class="btn btn-emerald pay-submit-btn">Konfirmasi &amp; Bayar</button>
+              <a href="tour-detail.html" class="btn btn-outline pay-back-btn">Ubah Pesanan</a>
+            </div>
+          </form>
+
+          <!-- Right: Emerald Summary Card -->
+          <aside class="emerald-ticket pay-summary-card">
+            <div class="pay-summary-kicker">Ringkasan Perjalanan</div>
+            <img src="../assets/images/singapore-hero.jpg" alt="Singapore Iconic Discovery" class="pay-summary-img" />
+
+            <div class="pay-summary-title" id="v4-s-title">
+              Singapore Iconic Discovery 4H3M
+            </div>
+
+            <div class="pay-summary-list">
+              <div class="pay-summary-row">
+                <span>Tanggal</span>
+                <strong id="v4-s-date">18 – 21 Desember 2026</strong>
+              </div>
+              <div class="pay-summary-row">
+                <span>Airlines</span>
+                <strong id="v4-s-air">Singapore Airlines</strong>
+              </div>
+              <div class="pay-summary-row">
+                <span>Durasi</span>
+                <strong id="v4-s-dur">4 Hari 3 Malam</strong>
+              </div>
+              <div class="pay-summary-row">
+                <span>Peserta</span>
+                <strong id="v4-s-pax">2 Dewasa, 0 Anak</strong>
+              </div>
+            </div>
+
+            <div class="pay-summary-total">
+              <span>Total Tagihan</span>
+              <strong id="v4-s-total">Rp 17.800.000</strong>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Static Confirmation Modal -->
+  <div class="modal-backdrop" id="v4-pay-modal" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width: 460px; text-align: center;">
+      <div class="modal-body" style="padding: 38px 28px;">
+        <div style="width: 62px; height: 62px; border-radius: 50%; background: var(--sage); color: var(--emerald); display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; font-size: 1.6rem;">&#10003;</div>
+        <h3 style="color: var(--emerald); font-size: 1.38rem; margin-bottom: 10px;">Pemesanan Tercatat</h3>
+        <p id="v4-pay-msg" style="margin-bottom: 18px;">Instruksi pembayaran telah disiapkan (tampilan statis).</p>
+        <div style="background: var(--linen); border-radius: 14px; padding: 13px; margin-bottom: 22px; font-size: 0.9rem;">
+          Kode Booking: <strong style="color: var(--terracotta);">RNS-V4-5519</strong>
+        </div>
+        <a href="index.html" class="btn btn-emerald" style="width: 100%;">Kembali ke Home</a>
+      </div>
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    (function initV4Pay() {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('renasV4Booking') || 'null');
+        if (saved) {
+          document.getElementById('v4-s-title').textContent = saved.title;
+          document.getElementById('v4-s-date').textContent = saved.date;
+          document.getElementById('v4-s-air').textContent = saved.airline;
+          document.getElementById('v4-s-dur').textContent = saved.duration;
+          document.getElementById('v4-s-pax').textContent = `${saved.adults} Dewasa, ${saved.children} Anak`;
+          document.getElementById('v4-s-total').textContent = formatIDR(saved.total);
+        }
+      } catch (e) {}
+
+      const form = document.getElementById('v4-pay-form');
+      const modal = document.getElementById('v4-pay-modal');
+      const msg = document.getElementById('v4-pay-msg');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('v4-name').value.trim();
+        const method = document.querySelector('input[name="v4-pay"]:checked')?.value || 'BCA Virtual Account';
+        msg.textContent = `Terima kasih, ${name}. Instruksi pembayaran via ${method} telah disiapkan (simulasi statis).`;
+        modal.classList.add('open');
+      });
+
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+    })();
+  </script>
+</body>
+</html>

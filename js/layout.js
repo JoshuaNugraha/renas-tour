@@ -1,8 +1,8 @@
 /* ==========================================================================
-   RENAS TOUR v4 — Shared Botanical Header, Emerald Footer & WhatsApp Float
+   RENAS TOUR v5 — Shared Sunlit Header, Twilight Footer & WhatsApp Float
    ========================================================================== */
 
-(function initV4Layout() {
+(function initV5Layout() {
   const page = document.body.dataset.page || 'home';
 
   const navItems = [
@@ -15,26 +15,30 @@
   // 1. Header
   const header = document.getElementById('site-header');
   if (header) {
-    header.className = 'v4-header';
+    header.className = 'v5-header';
     header.innerHTML = `
-      <div class="container v4-header-inner">
-        <a href="index.html" class="v4-brand" aria-label="Renas Tour Home">
+      <div class="v5-accent-line"></div>
+      <div class="container v5-header-inner">
+        <a href="index.html" class="v5-brand" aria-label="Renas Tour Home">
           <img src="assets/logo.jpg" alt="Logo Renas Tour" />
-          <span class="v4-brand-title">Renas Tour</span>
+          <div>
+            <span class="v5-brand-name">Renas Tour</span>
+            <span class="v5-brand-sub">Gateway to Asia Journeys</span>
+          </div>
         </a>
 
-        <nav class="v4-nav" id="v4-nav" aria-label="Navigasi Utama">
+        <nav class="v5-nav" id="v5-nav" aria-label="Navigasi Utama">
           ${navItems
             .map(
               (item) =>
-                `<a href="${item.href}" class="v4-nav-link ${page === item.id ? 'active' : ''}">${item.label}</a>`
+                `<a href="${item.href}" class="v5-nav-link ${page === item.id ? 'active' : ''}">${item.label}</a>`
             )
             .join('')}
         </nav>
 
-        <div style="display: flex; align-items: center; gap: 10px;">
-          <a href="tours.html" class="btn btn-terracotta v4-header-cta" style="padding: 10px 22px;">Pilih Tour</a>
-          <button type="button" class="v4-menu-toggle" id="v4-menu-btn" aria-label="Buka menu">
+        <div class="v5-header-right">
+          <a href="tours.html" class="btn btn-gold v5-header-cta" style="padding: 10px 22px;">Cari Paket Tour</a>
+          <button type="button" class="v5-burger" id="v5-burger" aria-label="Buka menu">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
               <line x1="4" y1="7" x2="20" y2="7"></line>
               <line x1="4" y1="12" x2="20" y2="12"></line>
@@ -45,26 +49,26 @@
       </div>
     `;
 
-    const nav = document.getElementById('v4-nav');
-    const btn = document.getElementById('v4-menu-btn');
-    if (btn && nav) btn.addEventListener('click', () => nav.classList.toggle('open'));
+    const burger = document.getElementById('v5-burger');
+    const nav = document.getElementById('v5-nav');
+    if (burger && nav) burger.addEventListener('click', () => nav.classList.toggle('open'));
 
     window.addEventListener('scroll', () => {
-      header.classList.toggle('scrolled', window.scrollY > 18);
+      header.classList.toggle('scrolled', window.scrollY > 14);
     });
   }
 
-  // 2. Shared Botanical Emerald Footer
+  // 2. Shared Footer
   const footer = document.getElementById('site-footer');
   if (footer) {
-    footer.className = 'v4-footer';
+    footer.className = 'v5-footer';
     footer.innerHTML = `
       <div class="container">
-        <div class="v4-footer-grid">
+        <div class="v5-footer-grid">
           <div>
             <img src="assets/logo.jpg" alt="Logo Renas Tour" />
-            <p style="font-size: 0.92rem; color: rgba(246,243,236,0.68); max-width: 300px;">
-              Renas Tour mengajak Anda menikmati sisi paling hangat dan berkesan dari Singapura, Thailand, dan Vietnam dalam perjalanan yang santai serta terencana.
+            <p style="font-size: 0.91rem; color: rgba(255,255,255,0.72); max-width: 300px;">
+              Renas Tour menghadirkan perjalanan luar negeri yang hangat, nyaman, dan terencana rapi ke Singapura, Thailand, serta Vietnam.
             </p>
           </div>
 
@@ -79,7 +83,7 @@
           </div>
 
           <div>
-            <h4>Destinasi</h4>
+            <h4>Destinasi Populer</h4>
             <ul>
               <li><a href="tours.html?cat=Singapore">Singapore</a></li>
               <li><a href="tours.html?cat=Thailand">Thailand</a></li>
@@ -89,7 +93,7 @@
           </div>
 
           <div>
-            <h4>Kantor Pusat</h4>
+            <h4>Hubungi Kami</h4>
             <ul>
               <li>Jl. Jenderal Sudirman Kav. 45, Jakarta Selatan</li>
               <li>+62 812-8800-9911 (WhatsApp)</li>
@@ -99,8 +103,20 @@
           </div>
         </div>
 
-        <div class="v4-footer-bot">
-          <span>&copy; 2026 Renas Tour. Hak cipta dilindungi.</span>
+        <div class="v5-pay-strip">
+          <span>Metode Pembayaran Resmi:</span>
+          <div class="v5-banks">
+            <span>BCA</span>
+            <span>MANDIRI</span>
+            <span>BNI</span>
+            <span>QRIS</span>
+            <span>VISA</span>
+            <span>MASTERCARD</span>
+          </div>
+        </div>
+
+        <div class="v5-footer-bot">
+          <span>&copy; 2026 PT Renas Tour &amp; Travel. Seluruh hak cipta dilindungi.</span>
           <span>Singapura &bull; Thailand &bull; Vietnam</span>
         </div>
       </div>

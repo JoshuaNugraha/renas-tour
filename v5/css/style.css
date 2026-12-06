@@ -1,0 +1,1775 @@
+/* ==========================================================================
+   RENAS TOUR v4 — Sunlit Botanical Resort & Travel Atelier System
+   Palette: Deep Emerald (#0F3D36) • Warm Linen (#F6F3EC) • Sage Mist (#E4ECE8) • Terracotta (#E07A38)
+   Typography: Bricolage Grotesque + Newsreader Italic + Inter
+   Motifs: Airplane-Window Arches • Tactile Travel Postcards • Kinetic Marquee
+   ========================================================================== */
+
+:root {
+  --emerald: #0F3D36;
+  --emerald-deep: #092924;
+  --emerald-mid: #1A574D;
+  --sage: #E4ECE8;
+  --linen: #F6F3EC;
+  --white: #FFFFFF;
+  --terracotta: #E07A38;
+  --terracotta-dark: #C86424;
+  --ink: #102622;
+  --ink-muted: #526863;
+  --line: rgba(15, 61, 54, 0.12);
+  --line-light: rgba(255, 255, 255, 0.16);
+  --wa: #25D366;
+
+  --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-soft: 0 10px 30px rgba(15, 61, 54, 0.08);
+  --shadow-lift: 0 22px 52px rgba(15, 61, 54, 0.15);
+  --container: 1240px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--linen);
+  color: var(--ink);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select {
+  font-family: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.journal-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* ==========================================================================
+   HEADER — Sunlit Floating Botanical Header (Identical on every v4 page)
+   ========================================================================== */
+.v4-header {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: rgba(246, 243, 236, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.v4-header.scrolled {
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: var(--shadow-soft);
+}
+
+.v4-header-inner {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.v4-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.v4-brand img {
+  height: 42px;
+  width: auto;
+  border-radius: 10px;
+}
+
+.v4-brand-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--emerald);
+  letter-spacing: -0.02em;
+}
+
+.v4-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.v4-nav-link {
+  position: relative;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  transition: all 0.25s var(--ease);
+}
+
+.v4-nav-link:hover {
+  color: var(--emerald);
+  background: rgba(15, 61, 54, 0.06);
+}
+
+.v4-nav-link.active {
+  color: var(--emerald);
+  background: var(--sage);
+}
+
+.v4-nav-link.active::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.v4-menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--emerald);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.92rem;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: all 0.28s var(--ease);
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-emerald {
+  background: var(--emerald);
+  color: #fff;
+}
+
+.btn-emerald:hover {
+  background: var(--emerald-mid);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(15, 61, 54, 0.26);
+}
+
+.btn-terracotta {
+  background: var(--terracotta);
+  color: #fff;
+}
+
+.btn-terracotta:hover {
+  background: var(--terracotta-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(224, 122, 56, 0.34);
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+.btn-outline:hover {
+  background: var(--emerald);
+  color: #fff;
+}
+
+.btn-linen {
+  background: var(--linen);
+  color: var(--emerald);
+}
+
+.btn-linen:hover {
+  background: #fff;
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   HOME: FULL-WIDTH PANORAMA HERO WITH FLOATING LINEN STORY CARD
+   ========================================================================== */
+.v4-hero {
+  position: relative;
+  height: min(86vh, 720px);
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--emerald-deep);
+}
+
+.v4-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.9s var(--ease), visibility 0.9s var(--ease);
+}
+
+.v4-slide.active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+.v4-slide img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
+  transition: transform 7s ease-out;
+}
+
+.v4-slide.active img {
+  transform: scale(1);
+}
+
+.v4-slide-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    95deg,
+    rgba(9, 41, 36, 0.84) 0%,
+    rgba(9, 41, 36, 0.46) 54%,
+    rgba(9, 41, 36, 0.14) 100%
+  );
+}
+
+.v4-hero-stage {
+  position: relative;
+  z-index: 5;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 84px;
+}
+
+/* Direct Photo Overlay Caption (No Card Box) */
+.hero-story-card {
+  max-width: 640px;
+  color: #fff;
+  transform: translateY(16px);
+  opacity: 0;
+  transition: transform 0.75s var(--ease) 0.12s, opacity 0.65s var(--ease) 0.12s;
+}
+
+.v4-slide.active .hero-story-card {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.story-kicker {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 12px;
+}
+
+.hero-story-card .story-kicker {
+  color: #f6b27f;
+}
+
+.hero-story-card h1 {
+  font-size: clamp(2.3rem, 4.8vw, 3.9rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #fff;
+  margin-bottom: 16px;
+}
+
+.hero-story-card h1 .journal-italic {
+  color: #f6b27f;
+  font-size: 1.12em;
+}
+
+.hero-story-card p {
+  font-size: 1.05rem;
+  color: rgba(246, 243, 236, 0.88);
+  max-width: 540px;
+  margin-bottom: 28px;
+}
+
+.btn-outline-light {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #fff;
+}
+
+.btn-outline-light:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--emerald);
+  transform: translateY(-2px);
+}
+
+/* Slider Dots & Left/Right Arrow Controls */
+.hero-track-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 30px;
+  z-index: 10;
+}
+
+.hero-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hero-dots {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: width 0.3s var(--ease), background 0.3s var(--ease);
+}
+
+.hero-dot:hover {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.hero-dot.active {
+  width: 34px;
+  background: var(--terracotta);
+}
+
+.hero-arrows {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-arrow-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.38);
+  background: rgba(9, 41, 36, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s var(--ease);
+}
+
+.hero-arrow-btn:hover {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  transform: scale(1.06);
+}
+
+/* ==========================================================================
+   EDITORIAL STATEMENT STRIP
+   ========================================================================== */
+.marquee-strip {
+  position: relative;
+  background: radial-gradient(circle at 50% 50%, #175248 0%, var(--emerald) 55%, var(--emerald-deep) 100%);
+  color: var(--linen);
+  padding: 28px 0;
+  border-top: 1px solid rgba(246, 178, 127, 0.22);
+  border-bottom: 1px solid rgba(246, 178, 127, 0.22);
+  overflow: hidden;
+}
+
+.statement-band {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.statement-rule {
+  flex: 1;
+  max-width: 260px;
+  height: 1px;
+}
+
+.statement-rule.left {
+  background: linear-gradient(90deg, transparent 0%, rgba(246, 178, 127, 0.65) 100%);
+}
+
+.statement-rule.right {
+  background: linear-gradient(90deg, rgba(246, 178, 127, 0.65) 0%, transparent 100%);
+}
+
+.statement-ornament {
+  color: #f6b27f;
+  font-size: 0.72rem;
+  opacity: 0.85;
+}
+
+.marquee-text {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.35rem, 2.3vw, 1.95rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--linen);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.marquee-text .journal-italic {
+  color: #f6b27f;
+  font-weight: 400;
+  font-size: 1.14em;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+/* ==========================================================================
+   SECTIONS & HEADINGS
+   ========================================================================== */
+.section {
+  padding: 94px 0;
+}
+
+.sec-heading {
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--emerald);
+}
+
+.sec-heading .journal-italic {
+  color: var(--terracotta);
+  font-size: 1.08em;
+}
+
+.sec-sub {
+  font-size: 1rem;
+  color: var(--ink-muted);
+  max-width: 520px;
+  margin-top: 10px;
+}
+
+/* ==========================================================================
+   HOME: EDUKASI TOUR — FULL-WIDTH PHOTOGRAPHIC TRAVEL DOSSIER
+   ========================================================================== */
+.edu-full-section {
+  position: relative;
+  width: 100%;
+  padding: 96px 0;
+  background: var(--emerald-deep);
+  overflow: hidden;
+}
+
+.edu-full-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.34;
+  transform: scale(1.03);
+}
+
+.edu-full-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    rgba(9, 41, 36, 0.9) 0%,
+    rgba(15, 61, 54, 0.78) 55%,
+    rgba(9, 41, 36, 0.86) 100%
+  );
+}
+
+.edu-full-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.edu-full-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 44px;
+  flex-wrap: wrap;
+}
+
+.edu-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.edu-glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 3px solid #f6b27f;
+  border-radius: 24px;
+  padding: 34px 30px;
+  color: var(--linen);
+  transition: transform 0.3s var(--ease), background 0.3s var(--ease);
+}
+
+.edu-glass-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.edu-glass-num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: #f6b27f;
+  margin-bottom: 16px;
+}
+
+.edu-glass-card h3 {
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.edu-glass-card p {
+  font-size: 0.94rem;
+  color: rgba(246, 243, 236, 0.8);
+  line-height: 1.68;
+}
+
+.dossier-box {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 32px;
+  padding: 44px;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 48px;
+  align-items: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.dossier-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.dossier-tab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  border-radius: 18px;
+  border: 1.5px solid var(--line);
+  background: var(--linen);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.28s var(--ease);
+}
+
+.dossier-tab:hover {
+  border-color: var(--emerald);
+}
+
+.dossier-tab.active {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #fff;
+  transform: translateX(6px);
+}
+
+.dossier-tab-num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.45rem;
+  color: var(--terracotta);
+}
+
+.dossier-tab.active .dossier-tab-num {
+  color: #f6b27f;
+}
+
+.dossier-tab strong {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+}
+
+.dossier-panel {
+  background: var(--sage);
+  border-radius: 26px;
+  padding: 36px;
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 28px;
+  align-items: center;
+  min-height: 310px;
+}
+
+.arch-window {
+  border-radius: 999px 999px 22px 22px;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background: var(--emerald);
+  box-shadow: var(--shadow-soft);
+}
+
+.arch-window img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   ARCHED WINDOW TOUR CARDS & SLIDER
+   ========================================================================== */
+.slider-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 42px;
+  flex-wrap: wrap;
+}
+
+.round-nav {
+  display: flex;
+  gap: 10px;
+}
+
+.round-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: var(--white);
+  color: var(--emerald);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s var(--ease);
+}
+
+.round-btn:hover {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #fff;
+}
+
+.arch-slider {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc(33.333% - 18px);
+  gap: 28px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 8px 4px 20px;
+  scrollbar-width: none;
+}
+
+.arch-slider::-webkit-scrollbar {
+  display: none;
+}
+
+.arch-card {
+  scroll-snap-align: start;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: 16px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.arch-card:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--shadow-lift);
+}
+
+.arch-card-img {
+  border-radius: 190px 190px 18px 18px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3.6;
+  margin-bottom: 18px;
+  background: var(--sage);
+}
+
+.arch-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease);
+}
+
+.arch-card:hover .arch-card-img img {
+  transform: scale(1.07);
+}
+
+.arch-card-body {
+  padding: 0 10px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.arch-meta {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 6px;
+}
+
+.arch-title {
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: var(--emerald);
+  line-height: 1.28;
+  margin-bottom: 8px;
+}
+
+.arch-desc {
+  font-size: 0.89rem;
+  color: var(--ink-muted);
+  margin-bottom: 18px;
+  flex: 1;
+}
+
+.arch-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+}
+
+.arch-price {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: var(--emerald);
+}
+
+.arch-arrow {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--sage);
+  color: var(--emerald);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s var(--ease);
+}
+
+.arch-card:hover .arch-arrow {
+  background: var(--terracotta);
+  color: #fff;
+  transform: translateX(3px);
+}
+
+.arch-card.is-static {
+  cursor: default;
+}
+
+.arch-card.is-static .arch-arrow {
+  opacity: 0.45;
+}
+
+/* ==========================================================================
+   HOME: BOTANICAL EMERALD SANCTUARY CTA (Flanking Arches + Centered Invite)
+   ========================================================================== */
+.sanctuary-cta {
+  background: var(--emerald);
+  color: #fff;
+  border-radius: 36px;
+  padding: 64px 48px;
+  display: grid;
+  grid-template-columns: 210px 1fr 210px;
+  gap: 36px;
+  align-items: center;
+  text-align: center;
+  box-shadow: var(--shadow-lift);
+}
+
+.sanctuary-arch {
+  border-radius: 999px 999px 22px 22px;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+}
+
+.sanctuary-arch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sanctuary-center h2 {
+  font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+
+.sanctuary-center p {
+  color: rgba(246, 243, 236, 0.8);
+  max-width: 480px;
+  margin: 0 auto 28px;
+}
+
+/* ==========================================================================
+   HOME: FULL-WIDTH SAGE MIST TESTIMONIAL BAND
+   ========================================================================== */
+.testi-full-section {
+  width: 100%;
+  background: linear-gradient(180deg, #E2ECE7 0%, #D5E3DC 100%);
+  border-top: 1px solid var(--line);
+  padding: 96px 0 136px;
+}
+
+body[data-page="home"] .v4-footer {
+  margin-top: -40px;
+  position: relative;
+  z-index: 2;
+}
+
+.postcard-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.postcard {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 32px 28px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.postcard:nth-child(1) { transform: rotate(-1.1deg); }
+.postcard:nth-child(2) { transform: translateY(10px) rotate(0.7deg); }
+.postcard:nth-child(3) { transform: rotate(-0.6deg); }
+
+.postcard:hover {
+  transform: translateY(-6px) rotate(0deg);
+  box-shadow: var(--shadow-lift);
+}
+
+.postmark {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.postcard blockquote {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  line-height: 1.62;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   SUBPAGE BANNER + TOURS / DETAIL / PAYMENT / GALLERY
+   ========================================================================== */
+.sage-hero {
+  background: var(--sage);
+  padding: 64px 0 54px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sage-hero h1 {
+  font-size: clamp(2.1rem, 4.2vw, 3.3rem);
+  font-weight: 800;
+  color: var(--emerald);
+  line-height: 1.08;
+  margin-bottom: 10px;
+}
+
+.sage-hero p {
+  color: var(--ink-muted);
+  max-width: 580px;
+  font-size: 1.02rem;
+}
+
+.v4-filter-bar {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 16px 20px;
+  margin-bottom: 32px;
+  display: grid;
+  grid-template-columns: 1.25fr auto auto;
+  gap: 16px;
+  align-items: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.v4-input,
+.v4-select {
+  width: 100%;
+  height: 46px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--linen);
+  color: var(--ink);
+  font-size: 0.92rem;
+}
+
+.v4-input:focus,
+.v4-select:focus {
+  outline: none;
+  border-color: var(--emerald);
+  background: var(--white);
+}
+
+.pill-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip-tab {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: transparent;
+  color: var(--ink-muted);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.chip-tab:hover {
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+.chip-tab.active {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #fff;
+}
+
+.tours-grid-shell {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.side-panel {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 26px;
+  position: sticky;
+  top: 104px;
+}
+
+.side-part {
+  padding-bottom: 22px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.side-part:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 16px;
+}
+
+.side-part h4 {
+  font-size: 0.92rem;
+  color: var(--emerald);
+  margin-bottom: 12px;
+}
+
+.v4-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+  padding: 5px 0;
+  cursor: pointer;
+}
+
+.v4-check input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--emerald);
+}
+
+.v4-tours-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px;
+}
+
+/* Tour Detail & Tabbed Itinerary */
+.detail-wrap {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 38px;
+  align-items: start;
+}
+
+.detail-carousel {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--emerald-deep);
+  margin-bottom: 14px;
+}
+
+.detail-carousel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+
+.detail-carousel img.active {
+  display: block;
+}
+
+.detail-thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.d-thumb {
+  border: 2px solid transparent;
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 0;
+  background: none;
+  aspect-ratio: 4 / 3;
+  opacity: 0.65;
+  cursor: pointer;
+}
+
+.d-thumb.active,
+.d-thumb:hover {
+  opacity: 1;
+  border-color: var(--terracotta);
+}
+
+.d-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.spec-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 26px 0 36px;
+}
+
+.spec-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px 20px;
+}
+
+.spec-card small {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.spec-card strong {
+  color: var(--emerald);
+  font-size: 0.98rem;
+}
+
+/* Interactive Journey Day Tabs */
+.day-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 18px 0 20px;
+}
+
+.day-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 26px 28px;
+  margin-bottom: 14px;
+}
+
+.day-card h4 {
+  color: var(--emerald);
+  font-size: 1.1rem;
+  margin: 4px 0 8px;
+}
+
+.day-card p {
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+}
+
+/* Deep Emerald Sticky Booking Sanctuary */
+.emerald-ticket {
+  background: var(--emerald);
+  color: #fff;
+  border-radius: 28px;
+  padding: 32px;
+  position: sticky;
+  top: 104px;
+  box-shadow: var(--shadow-lift);
+}
+
+.em-radio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 15px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line-light);
+  margin-bottom: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.em-radio:has(input:checked) {
+  border-color: var(--terracotta);
+  background: rgba(224, 122, 56, 0.18);
+}
+
+.em-radio input {
+  accent-color: var(--terracotta);
+}
+
+.em-step-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line-light);
+}
+
+.em-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line-light);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.em-btn:hover {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+}
+
+/* Gallery Wall */
+.arch-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.gal-tile {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3.4;
+  cursor: pointer;
+  background: var(--emerald);
+}
+
+.gal-tile.arched {
+  border-radius: 220px 220px 24px 24px;
+}
+
+.gal-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s var(--ease);
+}
+
+.gal-tile:hover img {
+  transform: scale(1.07);
+}
+
+.gal-cap {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 28px 20px 18px;
+  background: linear-gradient(transparent, rgba(9, 41, 36, 0.86));
+  color: #fff;
+}
+
+/* Modal & Toast */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(9, 41, 36, 0.78);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.25s ease;
+}
+
+.modal-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-card {
+  background: var(--white);
+  border-radius: 26px;
+  max-width: 620px;
+  width: 100%;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--shadow-lift);
+}
+
+.modal-head {
+  padding: 22px 28px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-body {
+  padding: 24px 28px;
+  overflow-y: auto;
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+}
+
+.modal-body ol {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.modal-body strong {
+  color: var(--emerald);
+}
+
+.modal-foot {
+  padding: 18px 28px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%) translateY(18px);
+  background: var(--emerald);
+  color: #fff;
+  padding: 13px 24px;
+  border-radius: 999px;
+  font-size: 0.89rem;
+  box-shadow: var(--shadow-lift);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1300;
+  transition: all 0.25s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+   SHARED FOOTER — Botanical Emerald Footer (Every v4 page)
+   ========================================================================== */
+.v4-footer {
+  background: var(--emerald-deep);
+  color: rgba(246, 243, 236, 0.78);
+  padding: 76px 0 32px;
+  margin-top: 48px;
+  border-radius: 40px 40px 0 0;
+}
+
+.v4-footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  gap: 44px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--line-light);
+}
+
+.v4-footer img {
+  height: 46px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+
+.v4-footer h4 {
+  color: #fff;
+  font-size: 0.96rem;
+  margin-bottom: 16px;
+}
+
+.v4-footer ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.v4-footer a {
+  color: rgba(246, 243, 236, 0.72);
+  transition: color 0.2s ease;
+}
+
+.v4-footer a:hover {
+  color: var(--terracotta);
+}
+
+.v4-footer-bot {
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.84rem;
+  color: rgba(246, 243, 236, 0.52);
+}
+
+/* Floating WhatsApp Button (Every v4 page, bottom-right) */
+.wa-float {
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  z-index: 960;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--wa);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 28px rgba(37, 211, 102, 0.44);
+  transition: transform 0.25s var(--ease);
+}
+
+.wa-float:hover {
+  transform: translateY(-4px) scale(1.06);
+}
+
+.wa-float svg {
+  width: 30px;
+  height: 30px;
+  fill: currentColor;
+}
+
+/* ==========================================================================
+   PAYMENT PAGE (Responsive Checkout)
+   ========================================================================== */
+.pay-section {
+  padding-top: 40px;
+}
+
+.pay-layout {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.pay-form-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 36px;
+  min-width: 0;
+}
+
+.pay-heading {
+  font-size: 1.38rem;
+  color: var(--emerald);
+  margin-bottom: 4px;
+}
+
+.pay-sub {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  margin-bottom: 22px;
+}
+
+.pay-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.pay-field {
+  min-width: 0;
+}
+
+.pay-field-full {
+  grid-column: 1 / -1;
+}
+
+.pay-field label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--emerald);
+  margin-bottom: 6px;
+}
+
+.pay-divider {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 30px 0;
+}
+
+.pay-method-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pay-method-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  cursor: pointer;
+  min-width: 0;
+  transition: border-color 0.22s ease, background 0.22s ease;
+}
+
+.pay-method-option:has(input:checked) {
+  border-color: var(--emerald);
+  background: rgba(15, 61, 54, 0.05);
+}
+
+.pay-method-option input {
+  accent-color: var(--emerald);
+  flex-shrink: 0;
+}
+
+.pay-method-option strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--emerald);
+  line-height: 1.25;
+}
+
+.pay-method-option small {
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+}
+
+.pay-actions {
+  margin-top: 28px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pay-submit-btn {
+  flex: 1;
+  padding: 15px 24px;
+}
+
+.pay-summary-card {
+  min-width: 0;
+}
+
+.pay-summary-kicker {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f6b27f;
+  margin-bottom: 14px;
+}
+
+.pay-summary-img {
+  width: 100%;
+  border-radius: 18px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin-bottom: 16px;
+}
+
+.pay-summary-title {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.pay-summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: rgba(246, 243, 236, 0.78);
+}
+
+.pay-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.pay-summary-row strong {
+  color: #fff;
+  text-align: right;
+}
+
+.pay-summary-total {
+  border-top: 1px dashed var(--line-light);
+  margin-top: 18px;
+  padding-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pay-summary-total span {
+  opacity: 0.8;
+}
+
+.pay-summary-total strong {
+  font-family: var(--font-display);
+  font-size: 1.48rem;
+  color: #f6b27f;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .dossier-box,
+  .edu-cards-grid,
+  .sanctuary-cta,
+  .tours-grid-shell,
+  .detail-wrap,
+  .pay-layout,
+  .v4-filter-bar {
+    grid-template-columns: 1fr;
+  }
+  .pay-summary-card {
+    order: -1;
+  }
+  .sanctuary-arch {
+    display: none;
+  }
+  .side-panel,
+  .emerald-ticket {
+    position: static;
+  }
+  .arch-slider {
+    grid-auto-columns: calc(50% - 14px);
+  }
+  .v4-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 18px;
+  }
+  .section {
+    padding: 68px 0;
+  }
+  .v4-nav {
+    position: fixed;
+    top: 80px;
+    left: 16px;
+    right: 16px;
+    background: var(--white);
+    border-radius: 22px;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-lift);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+    opacity: 0;
+    transform: translateY(-16px);
+    pointer-events: none;
+    transition: all 0.25s var(--ease);
+  }
+  .v4-nav.open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .v4-header-cta {
+    display: none;
+  }
+  .v4-menu-toggle {
+    display: inline-flex;
+  }
+  .hero-story-card {
+    padding: 0;
+  }
+  .dossier-panel,
+  .postcard-row,
+  .v4-tours-grid,
+  .spec-row,
+  .arch-gallery,
+  .pay-form-grid,
+  .pay-method-grid,
+  .v4-footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .pay-form-card,
+  .emerald-ticket {
+    padding: 24px 20px;
+    border-radius: 22px;
+  }
+  .pay-actions {
+    flex-direction: column;
+  }
+  .pay-submit-btn,
+  .pay-back-btn {
+    width: 100%;
+  }
+  .v4-hero-stage {
+    padding-bottom: 84px;
+  }
+  .postcard:nth-child(n) {
+    transform: none;
+  }
+  .arch-slider {
+    grid-auto-columns: 84%;
+  }
+  .dossier-box {
+    padding: 26px 20px;
+  }
+  .sanctuary-cta {
+    padding: 44px 24px;
+  }
+}

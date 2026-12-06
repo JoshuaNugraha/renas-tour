@@ -1,5 +1,5 @@
 /* ==========================================================================
-   RENAS TOUR v4 — Static Tour Catalog Data
+   RENAS TOUR v5 — Static Catalog Data
    ========================================================================== */
 
 const RENAS_TOURS = [
@@ -12,6 +12,7 @@ const RENAS_TOURS = [
     durationLabel: '4 Hari 3 Malam',
     countries: '1 Negara (Singapura)',
     airline: 'Singapore Airlines',
+    nextDate: '18 Des 2026',
     price: 8900000,
     childPrice: 7200000,
     months: ['2026-12', '2027-01', '2027-02', '2027-03', '2027-06', '2027-07'],
@@ -27,6 +28,7 @@ const RENAS_TOURS = [
     durationLabel: '5 Hari 4 Malam',
     countries: '1 Negara (Thailand)',
     airline: 'Thai Airways',
+    nextDate: '14 Jan 2027',
     price: 7450000,
     childPrice: 6200000,
     months: ['2027-01', '2027-02', '2027-04', '2027-05', '2027-08', '2027-10'],
@@ -42,6 +44,7 @@ const RENAS_TOURS = [
     durationLabel: '5 Hari 4 Malam',
     countries: '1 Negara (Vietnam)',
     airline: 'Vietnam Airlines',
+    nextDate: '06 Feb 2027',
     price: 9600000,
     childPrice: 8100000,
     months: ['2027-02', '2027-03', '2027-04', '2027-09', '2027-11', '2027-12'],
@@ -57,6 +60,7 @@ const RENAS_TOURS = [
     durationLabel: '4 Hari 3 Malam',
     countries: '1 Negara (Vietnam)',
     airline: 'Garuda Indonesia',
+    nextDate: '11 Mar 2027',
     price: 8350000,
     childPrice: 7000000,
     months: ['2027-03', '2027-05', '2027-06', '2027-07', '2027-10'],
@@ -72,6 +76,7 @@ const RENAS_TOURS = [
     durationLabel: '4 Hari 3 Malam',
     countries: '1 Negara (Thailand)',
     airline: 'AirAsia / Thai Lion',
+    nextDate: '22 Jan 2027',
     price: 7900000,
     childPrice: 6600000,
     months: ['2027-01', '2027-03', '2027-06', '2027-07', '2027-11', '2027-12'],
@@ -87,6 +92,7 @@ const RENAS_TOURS = [
     durationLabel: '3 Hari 2 Malam',
     countries: '1 Negara (Singapura)',
     airline: 'Garuda Indonesia',
+    nextDate: '26 Des 2026',
     price: 6850000,
     childPrice: 5750000,
     months: ['2026-12', '2027-02', '2027-04', '2027-08', '2027-09', '2027-12'],
@@ -100,15 +106,15 @@ function formatIDR(amount) {
 }
 
 function showToast(msg) {
-  let el = document.getElementById('v4-toast');
+  let el = document.getElementById('v5-toast');
   if (!el) {
     el = document.createElement('div');
-    el.id = 'v4-toast';
+    el.id = 'v5-toast';
     el.className = 'toast';
     document.body.appendChild(el);
   }
   el.textContent = msg;
   el.classList.add('show');
-  clearTimeout(window.__v4ToastTimer);
-  window.__v4ToastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+  clearTimeout(window.__v5ToastTimer);
+  window.__v5ToastTimer = setTimeout(() => el.classList.remove('show'), 3200);
 }
