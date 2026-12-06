@@ -21,96 +21,94 @@
       </div>
     </section>
 
-    <section class="section" style="padding-top: 40px;">
+    <section class="section pay-section">
       <div class="container">
-        <div class="detail-wrap" style="grid-template-columns: 1.35fr 1fr;">
+        <div class="pay-layout">
           <!-- Left: Form -->
-          <form id="v4-pay-form" style="background: var(--white); border: 1px solid var(--line); border-radius: 28px; padding: 36px;">
-            <h2 style="font-size: 1.38rem; color: var(--emerald); margin-bottom: 4px;">Data Pemesan</h2>
-            <p style="font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 22px;">
+          <form id="v4-pay-form" class="pay-form-card">
+            <h2 class="pay-heading">Data Pemesan</h2>
+            <p class="pay-sub">
               E-voucher dan panduan perjalanan akan dikirim ke email dan WhatsApp Anda.
             </p>
 
-            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;">
-              <div style="grid-column: 1 / -1;">
-                <label for="v4-name" style="display: block; font-size: 0.84rem; font-weight: 600; color: var(--emerald); margin-bottom: 6px;">Nama Lengkap (Sesuai Paspor)</label>
+            <div class="pay-form-grid">
+              <div class="pay-field pay-field-full">
+                <label for="v4-name">Nama Lengkap (Sesuai Paspor)</label>
                 <input type="text" id="v4-name" class="v4-input" placeholder="Contoh: Rina Kartika Sari" required />
               </div>
-              <div>
-                <label for="v4-email" style="display: block; font-size: 0.84rem; font-weight: 600; color: var(--emerald); margin-bottom: 6px;">Email</label>
+              <div class="pay-field">
+                <label for="v4-email">Email</label>
                 <input type="email" id="v4-email" class="v4-input" placeholder="nama@email.com" required />
               </div>
-              <div>
-                <label for="v4-phone" style="display: block; font-size: 0.84rem; font-weight: 600; color: var(--emerald); margin-bottom: 6px;">Nomor WhatsApp</label>
+              <div class="pay-field">
+                <label for="v4-phone">Nomor WhatsApp</label>
                 <input type="tel" id="v4-phone" class="v4-input" placeholder="0812-xxxx-xxxx" required />
               </div>
-              <div style="grid-column: 1 / -1;">
-                <label for="v4-note" style="display: block; font-size: 0.84rem; font-weight: 600; color: var(--emerald); margin-bottom: 6px;">Catatan Khusus (Opsional)</label>
+              <div class="pay-field pay-field-full">
+                <label for="v4-note">Catatan Khusus (Opsional)</label>
                 <input type="text" id="v4-note" class="v4-input" placeholder="Permintaan kamar berdampingan atau preferensi menu" />
               </div>
             </div>
 
-            <hr style="border: none; border-top: 1px solid var(--line); margin: 30px 0;" />
+            <hr class="pay-divider" />
 
-            <h2 style="font-size: 1.38rem; color: var(--emerald); margin-bottom: 16px;">Metode Pembayaran</h2>
-            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
-              <label style="display: flex; align-items: center; gap: 10px; padding: 15px; border: 1.5px solid var(--line); border-radius: 16px; cursor: pointer;">
-                <input type="radio" name="v4-pay" value="BCA Virtual Account" checked style="accent-color: var(--emerald);" />
-                <span><strong style="display: block; font-size: 0.92rem; color: var(--emerald);">BCA Virtual Account</strong><small style="color: var(--ink-muted);">Verifikasi otomatis</small></span>
+            <h2 class="pay-heading" style="margin-bottom: 16px;">Metode Pembayaran</h2>
+            <div class="pay-method-grid">
+              <label class="pay-method-option">
+                <input type="radio" name="v4-pay" value="BCA Virtual Account" checked />
+                <span><strong>BCA Virtual Account</strong><small>Verifikasi otomatis</small></span>
               </label>
-              <label style="display: flex; align-items: center; gap: 10px; padding: 15px; border: 1.5px solid var(--line); border-radius: 16px; cursor: pointer;">
-                <input type="radio" name="v4-pay" value="Mandiri Virtual Account" style="accent-color: var(--emerald);" />
-                <span><strong style="display: block; font-size: 0.92rem; color: var(--emerald);">Mandiri Virtual Account</strong><small style="color: var(--ink-muted);">Livin' &amp; ATM</small></span>
+              <label class="pay-method-option">
+                <input type="radio" name="v4-pay" value="Mandiri Virtual Account" />
+                <span><strong>Mandiri Virtual Account</strong><small>Livin' &amp; ATM</small></span>
               </label>
-              <label style="display: flex; align-items: center; gap: 10px; padding: 15px; border: 1.5px solid var(--line); border-radius: 16px; cursor: pointer;">
-                <input type="radio" name="v4-pay" value="QRIS" style="accent-color: var(--emerald);" />
-                <span><strong style="display: block; font-size: 0.92rem; color: var(--emerald);">QRIS</strong><small style="color: var(--ink-muted);">Bank &amp; E-Wallet</small></span>
+              <label class="pay-method-option">
+                <input type="radio" name="v4-pay" value="QRIS" />
+                <span><strong>QRIS</strong><small>Bank &amp; E-Wallet</small></span>
               </label>
-              <label style="display: flex; align-items: center; gap: 10px; padding: 15px; border: 1.5px solid var(--line); border-radius: 16px; cursor: pointer;">
-                <input type="radio" name="v4-pay" value="Kartu Kredit Visa / Mastercard" style="accent-color: var(--emerald);" />
-                <span><strong style="display: block; font-size: 0.92rem; color: var(--emerald);">Kartu Kredit</strong><small style="color: var(--ink-muted);">Visa &amp; Mastercard</small></span>
+              <label class="pay-method-option">
+                <input type="radio" name="v4-pay" value="Kartu Kredit Visa / Mastercard" />
+                <span><strong>Kartu Kredit</strong><small>Visa &amp; Mastercard</small></span>
               </label>
             </div>
 
-            <div style="margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap;">
-              <button type="submit" class="btn btn-emerald" style="flex: 1; padding: 15px;">Konfirmasi &amp; Bayar</button>
-              <a href="tour-detail.html" class="btn btn-outline">Ubah Pesanan</a>
+            <div class="pay-actions">
+              <button type="submit" class="btn btn-emerald pay-submit-btn">Konfirmasi &amp; Bayar</button>
+              <a href="tour-detail.html" class="btn btn-outline pay-back-btn">Ubah Pesanan</a>
             </div>
           </form>
 
           <!-- Right: Emerald Summary Card -->
-          <aside class="emerald-ticket">
-            <div style="font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #f6b27f; margin-bottom: 14px;">
-              Ringkasan Perjalanan
-            </div>
-            <img src="assets/images/singapore-hero.jpg" alt="Singapore Iconic Discovery" style="border-radius: 18px; aspect-ratio: 16/9; object-fit: cover; margin-bottom: 16px;" />
+          <aside class="emerald-ticket pay-summary-card">
+            <div class="pay-summary-kicker">Ringkasan Perjalanan</div>
+            <img src="assets/images/singapore-hero.jpg" alt="Singapore Iconic Discovery" class="pay-summary-img" />
 
-            <div style="font-family: var(--font-display); font-size: 1.18rem; font-weight: 700; margin-bottom: 14px;" id="v4-s-title">
+            <div class="pay-summary-title" id="v4-s-title">
               Singapore Iconic Discovery 4H3M
             </div>
 
-            <div style="display: flex; flex-direction: column; gap: 10px; font-size: 0.9rem; color: rgba(246,243,236,0.78);">
-              <div style="display: flex; justify-content: space-between;">
+            <div class="pay-summary-list">
+              <div class="pay-summary-row">
                 <span>Tanggal</span>
-                <strong style="color: #fff;" id="v4-s-date">18 – 21 Desember 2026</strong>
+                <strong id="v4-s-date">18 – 21 Desember 2026</strong>
               </div>
-              <div style="display: flex; justify-content: space-between;">
+              <div class="pay-summary-row">
                 <span>Airlines</span>
-                <strong style="color: #fff;" id="v4-s-air">Singapore Airlines</strong>
+                <strong id="v4-s-air">Singapore Airlines</strong>
               </div>
-              <div style="display: flex; justify-content: space-between;">
+              <div class="pay-summary-row">
                 <span>Durasi</span>
-                <strong style="color: #fff;" id="v4-s-dur">4 Hari 3 Malam</strong>
+                <strong id="v4-s-dur">4 Hari 3 Malam</strong>
               </div>
-              <div style="display: flex; justify-content: space-between;">
+              <div class="pay-summary-row">
                 <span>Peserta</span>
-                <strong style="color: #fff;" id="v4-s-pax">2 Dewasa, 0 Anak</strong>
+                <strong id="v4-s-pax">2 Dewasa, 0 Anak</strong>
               </div>
             </div>
 
-            <div style="border-top: 1px dashed var(--line-light); margin-top: 18px; padding-top: 16px; display: flex; justify-content: space-between; align-items: center;">
-              <span style="opacity: 0.8;">Total Tagihan</span>
-              <strong style="font-family: var(--font-display); font-size: 1.48rem; color: #f6b27f;" id="v4-s-total">Rp 17.800.000</strong>
+            <div class="pay-summary-total">
+              <span>Total Tagihan</span>
+              <strong id="v4-s-total">Rp 17.800.000</strong>
             </div>
           </aside>
         </div>

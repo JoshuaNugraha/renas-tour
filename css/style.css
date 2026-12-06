@@ -1484,6 +1484,189 @@ body[data-page="home"] .v4-footer {
 }
 
 /* ==========================================================================
+   PAYMENT PAGE (Responsive Checkout)
+   ========================================================================== */
+.pay-section {
+  padding-top: 40px;
+}
+
+.pay-layout {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.pay-form-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 36px;
+  min-width: 0;
+}
+
+.pay-heading {
+  font-size: 1.38rem;
+  color: var(--emerald);
+  margin-bottom: 4px;
+}
+
+.pay-sub {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  margin-bottom: 22px;
+}
+
+.pay-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.pay-field {
+  min-width: 0;
+}
+
+.pay-field-full {
+  grid-column: 1 / -1;
+}
+
+.pay-field label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--emerald);
+  margin-bottom: 6px;
+}
+
+.pay-divider {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 30px 0;
+}
+
+.pay-method-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pay-method-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  cursor: pointer;
+  min-width: 0;
+  transition: border-color 0.22s ease, background 0.22s ease;
+}
+
+.pay-method-option:has(input:checked) {
+  border-color: var(--emerald);
+  background: rgba(15, 61, 54, 0.05);
+}
+
+.pay-method-option input {
+  accent-color: var(--emerald);
+  flex-shrink: 0;
+}
+
+.pay-method-option strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--emerald);
+  line-height: 1.25;
+}
+
+.pay-method-option small {
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+}
+
+.pay-actions {
+  margin-top: 28px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pay-submit-btn {
+  flex: 1;
+  padding: 15px 24px;
+}
+
+.pay-summary-card {
+  min-width: 0;
+}
+
+.pay-summary-kicker {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f6b27f;
+  margin-bottom: 14px;
+}
+
+.pay-summary-img {
+  width: 100%;
+  border-radius: 18px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin-bottom: 16px;
+}
+
+.pay-summary-title {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.pay-summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: rgba(246, 243, 236, 0.78);
+}
+
+.pay-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.pay-summary-row strong {
+  color: #fff;
+  text-align: right;
+}
+
+.pay-summary-total {
+  border-top: 1px dashed var(--line-light);
+  margin-top: 18px;
+  padding-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pay-summary-total span {
+  opacity: 0.8;
+}
+
+.pay-summary-total strong {
+  font-family: var(--font-display);
+  font-size: 1.48rem;
+  color: #f6b27f;
+}
+
+/* ==========================================================================
    RESPONSIVE
    ========================================================================== */
 @media (max-width: 1080px) {
@@ -1492,8 +1675,12 @@ body[data-page="home"] .v4-footer {
   .sanctuary-cta,
   .tours-grid-shell,
   .detail-wrap,
+  .pay-layout,
   .v4-filter-bar {
     grid-template-columns: 1fr;
+  }
+  .pay-summary-card {
+    order: -1;
   }
   .sanctuary-arch {
     display: none;
@@ -1511,6 +1698,9 @@ body[data-page="home"] .v4-footer {
 }
 
 @media (max-width: 768px) {
+  .container {
+    padding: 0 18px;
+  }
   .section {
     padding: 68px 0;
   }
@@ -1550,8 +1740,22 @@ body[data-page="home"] .v4-footer {
   .v4-tours-grid,
   .spec-row,
   .arch-gallery,
+  .pay-form-grid,
+  .pay-method-grid,
   .v4-footer-grid {
     grid-template-columns: 1fr;
+  }
+  .pay-form-card,
+  .emerald-ticket {
+    padding: 24px 20px;
+    border-radius: 22px;
+  }
+  .pay-actions {
+    flex-direction: column;
+  }
+  .pay-submit-btn,
+  .pay-back-btn {
+    width: 100%;
   }
   .v4-hero-stage {
     padding-bottom: 84px;
