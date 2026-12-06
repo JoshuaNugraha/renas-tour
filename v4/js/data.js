@@ -1,5 +1,5 @@
 /* ==========================================================================
-   RENAS TOUR v4 — Static Tour Catalog Data
+   RENAS TOUR — Static Catalog Data
    ========================================================================== */
 
 const RENAS_TOURS = [
@@ -15,8 +15,8 @@ const RENAS_TOURS = [
     price: 8900000,
     childPrice: 7200000,
     months: ['2026-12', '2027-01', '2027-02', '2027-03', '2027-06', '2027-07'],
-    image: '../assets/images/singapore-hero.jpg',
-    shortDesc: 'Marina Bay Sands, Gardens by the Bay, Jewel Changi, hingga Sentosa Island dengan penerbangan langsung nyaman.'
+    image: 'assets/images/singapore-hero.jpg',
+    shortDesc: 'Jelajahi Marina Bay Sands, Gardens by the Bay, Jewel Changi, hingga Sentosa Island dengan penerbangan langsung nyaman.'
   },
   {
     id: 'bangkok-pattaya-5d4n',
@@ -30,7 +30,7 @@ const RENAS_TOURS = [
     price: 7450000,
     childPrice: 6200000,
     months: ['2027-01', '2027-02', '2027-04', '2027-05', '2027-08', '2027-10'],
-    image: '../assets/images/thailand-hero.jpg',
+    image: 'assets/images/thailand-hero.jpg',
     shortDesc: 'Menyusuri Chao Phraya menuju Wat Arun, belanja malam di Asiatique, serta wisata pantai hangat di Pattaya.'
   },
   {
@@ -45,7 +45,7 @@ const RENAS_TOURS = [
     price: 9600000,
     childPrice: 8100000,
     months: ['2027-02', '2027-03', '2027-04', '2027-09', '2027-11', '2027-12'],
-    image: '../assets/images/vietnam-hero.jpg',
+    image: 'assets/images/vietnam-hero.jpg',
     shortDesc: 'Bermalam di kapal pesiar kayu menyusuri tebing kapur Ha Long Bay dan menikmati pesona kota tua Hanoi.'
   },
   {
@@ -60,8 +60,8 @@ const RENAS_TOURS = [
     price: 8350000,
     childPrice: 7000000,
     months: ['2027-03', '2027-05', '2027-06', '2027-07', '2027-10'],
-    image: '../assets/images/vietnam-danang.jpg',
-    shortDesc: 'Berjalan di atas jembatan tangan Ba Na Hills dan menikmati ribuan lampion malam di tepi sungai Hoi An.'
+    image: 'assets/images/vietnam-danang.jpg',
+    shortDesc: 'Berjalan di atas jembatan tangan raksasa Ba Na Hills dan menikmati ribuan lampion malam di tepi sungai Hoi An.'
   },
   {
     id: 'phuket-phiphi-4d3n',
@@ -75,8 +75,8 @@ const RENAS_TOURS = [
     price: 7900000,
     childPrice: 6600000,
     months: ['2027-01', '2027-03', '2027-06', '2027-07', '2027-11', '2027-12'],
-    image: '../assets/images/thailand-island.jpg',
-    shortDesc: 'Snorkeling di laguna toska Phi Phi Islands, matahari terbenam Promthep Cape, dan kuliner khas Phuket.'
+    image: 'assets/images/thailand-island.jpg',
+    shortDesc: 'Snorkeling di laguna toska Phi Phi Islands, menikmati matahari terbenam Promthep Cape, dan kuliner khas Phuket.'
   },
   {
     id: 'singapore-family-3d2n',
@@ -90,8 +90,8 @@ const RENAS_TOURS = [
     price: 6850000,
     childPrice: 5750000,
     months: ['2026-12', '2027-02', '2027-04', '2027-08', '2027-09', '2027-12'],
-    image: '../assets/images/singapore-jewel.jpg',
-    shortDesc: 'Liburan akhir pekan yang ringkas namun santai untuk keluarga: Jewel Changi, Universal Studios, dan Orchard Road.'
+    image: 'assets/images/singapore-jewel.jpg',
+    shortDesc: 'Liburan akhir pekan yang padat namun santai untuk keluarga: Jewel Changi, Universal Studios, dan Orchard Road.'
   }
 ];
 
@@ -99,16 +99,18 @@ function formatIDR(amount) {
   return 'Rp ' + Number(amount).toLocaleString('id-ID');
 }
 
-function showToast(msg) {
-  let el = document.getElementById('v4-toast');
-  if (!el) {
-    el = document.createElement('div');
-    el.id = 'v4-toast';
-    el.className = 'toast';
-    document.body.appendChild(el);
+function showToast(message) {
+  let toast = document.getElementById('renas-toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'renas-toast';
+    toast.className = 'toast';
+    document.body.appendChild(toast);
   }
-  el.textContent = msg;
-  el.classList.add('show');
-  clearTimeout(window.__v4ToastTimer);
-  window.__v4ToastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+  toast.textContent = message;
+  toast.classList.add('show');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 3200);
 }
