@@ -1522,6 +1522,10 @@ button, input, select {
   fill: currentColor;
 }
 
+.v5-nav-mobile-cta {
+  display: none;
+}
+
 /* ==========================================================================
    RESPONSIVE
    ========================================================================== */
@@ -1560,20 +1564,34 @@ button, input, select {
   .section,
   .edu-band,
   .testi-band {
-    padding: 64px 0;
+    padding: 56px 0;
+  }
+  .v5-header-inner {
+    height: 66px;
+  }
+  .v5-brand img {
+    height: 36px;
+  }
+  .v5-brand-name {
+    font-size: 1.04rem;
+  }
+  .v5-brand-sub {
+    font-size: 0.66rem;
   }
   .v5-nav {
     position: fixed;
-    top: 80px;
-    left: 16px;
-    right: 16px;
-    background: var(--white);
-    border-radius: 20px;
+    top: 76px;
+    left: 14px;
+    right: 14px;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(18px);
+    border-radius: 22px;
     border: 1px solid var(--border);
     box-shadow: var(--shadow-lg);
     flex-direction: column;
     align-items: stretch;
-    padding: 16px;
+    gap: 4px;
+    padding: 14px;
     opacity: 0;
     transform: translateY(-16px);
     pointer-events: none;
@@ -1584,44 +1602,291 @@ button, input, select {
     transform: translateY(0);
     pointer-events: auto;
   }
+  .v5-nav-link {
+    padding: 12px 16px;
+    border-radius: 14px;
+  }
+  .v5-nav-mobile-cta {
+    display: inline-flex;
+    margin-top: 8px;
+    width: 100%;
+    padding: 12px 20px;
+  }
   .v5-header-cta {
     display: none;
   }
   .v5-burger {
     display: inline-flex;
   }
+
+  /* 1. App-Style Cinematic Mobile Hero */
+  .v5-hero {
+    height: 74vh;
+    min-height: 490px;
+    max-height: 580px;
+  }
+  .v5-slide-scrim {
+    background: linear-gradient(
+      to top,
+      rgba(23, 53, 88, 0.92) 0%,
+      rgba(23, 53, 88, 0.48) 54%,
+      rgba(23, 53, 88, 0.14) 100%
+    );
+  }
+  .v5-hero-content {
+    justify-content: flex-end;
+    padding-bottom: 104px;
+  }
+  .v5-hero-kicker {
+    font-size: 0.74rem;
+    margin-bottom: 8px;
+  }
+  .v5-hero-title {
+    font-size: 1.9rem;
+    line-height: 1.14;
+    margin-bottom: 10px;
+  }
+  .v5-hero-caption {
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .v5-hero-content .btn {
+    padding: 11px 18px;
+    font-size: 0.84rem;
+  }
+  .v5-hero-controls {
+    bottom: 52px;
+  }
+  .v5-arrow {
+    width: 38px;
+    height: 38px;
+  }
+
+  /* 2. Overlapping Compact 2-Column Tour Finder Sheet */
   .finder-wrap {
-    margin-top: 20px;
+    margin-top: -34px;
   }
-  .finder-card,
-  .portal-grid,
-  .edu-grid,
-  .testi-grid,
-  .tours-grid,
-  .specs-grid,
-  .pay-form-grid,
-  .pay-method-grid,
-  .gal-grid,
-  .stats-row,
-  .v5-footer-grid {
-    grid-template-columns: 1fr;
+  .finder-card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 18px 16px;
+    border-radius: 22px;
   }
-  .gal-item.wide {
-    grid-column: span 1;
+  .finder-card .finder-field:first-child,
+  .finder-card button[type="submit"] {
+    grid-column: 1 / -1;
+  }
+  .finder-field label {
+    font-size: 0.7rem;
+  }
+  .v5-input,
+  .v5-select {
+    height: 44px;
+    font-size: 0.88rem;
+  }
+
+  /* 3. 3-Column Portrait Destination Strip (All 3 visible side-by-side!) */
+  .portal-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .portal-card {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    padding: 8px 8px 12px;
+    gap: 8px;
+    border-radius: 16px;
+  }
+  .portal-card img {
+    width: 100%;
+    height: auto;
     aspect-ratio: 4 / 3;
+    border-radius: 11px;
+  }
+  .portal-card strong {
+    font-size: 0.86rem;
+  }
+  .portal-card span {
+    display: none;
+  }
+
+  /* 4. Edge-Bleed Swipeable Tabs & Tour Carousel */
+  .sec-header {
+    margin-bottom: 24px;
+    gap: 14px;
+  }
+  .sec-header .v5-arrows {
+    display: none;
+  }
+  .tab-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    max-width: calc(100vw - 36px);
+    padding-bottom: 4px;
+  }
+  .tab-pills::-webkit-scrollbar {
+    display: none;
+  }
+  .tab-pill {
+    flex-shrink: 0;
+    padding: 8px 16px;
+    font-size: 0.84rem;
   }
   .v5-slider-track {
-    grid-auto-columns: 86%;
+    grid-auto-columns: 80%;
+    gap: 14px;
+    margin: 0 -18px;
+    padding: 6px 18px 18px;
   }
-  .sunlit-cta,
+
+  /* 5. Horizontal Swipeable Edukasi Deck (Breaks vertical monotony!) */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    margin: 0 -18px;
+    padding: 4px 18px 14px;
+    scrollbar-width: none;
+  }
+  .edu-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .edu-card {
+    scroll-snap-align: start;
+    padding: 24px 22px;
+  }
+
+  /* 6. Layered Photo-First Sunlit CTA */
+  .sunlit-cta {
+    padding: 22px 20px 28px;
+    gap: 22px;
+    border-radius: 24px;
+  }
+  .cta-photo-frame {
+    order: -1;
+    aspect-ratio: 16 / 10;
+    border-radius: 16px;
+  }
+  .sunlit-cta h2 {
+    font-size: 1.55rem;
+  }
+  .sunlit-cta p {
+    font-size: 0.92rem;
+    margin-bottom: 20px;
+  }
+  .sunlit-cta .btn {
+    flex: 1;
+    padding: 12px 16px;
+    font-size: 0.84rem;
+  }
+
+  /* 7. Horizontal Swipeable Testimoni Deck */
+  .testi-grid {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 84%;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    margin: 0 -18px;
+    padding: 4px 18px 14px;
+    scrollbar-width: none;
+  }
+  .testi-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .testi-card {
+    scroll-snap-align: start;
+    border-top: 3px solid var(--gold);
+    padding: 24px 22px;
+  }
+
+  /* 8. Gallery 2-Column Editorial Photo Mosaic */
+  .gal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .gal-item {
+    border-radius: 14px;
+    aspect-ratio: 1 / 1;
+  }
+  .gal-item.wide {
+    grid-column: span 2;
+    aspect-ratio: 16 / 10;
+  }
+  .gal-cap {
+    padding: 18px 12px 10px;
+  }
+  .gal-cap h4 {
+    font-size: 0.86rem;
+    line-height: 1.25;
+  }
+
+  /* 9. Tours, Tour Detail, Payment & Company Profile Polish */
+  .tours-grid,
+  .pay-form-grid,
+  .pay-method-grid {
+    grid-template-columns: 1fr;
+  }
+  .specs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .specs-grid .spec-box:last-child {
+    grid-column: 1 / -1;
+  }
+  .spec-box {
+    padding: 14px 16px;
+  }
+  .stats-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .stat-tile {
+    padding: 20px 16px;
+  }
   .pay-card,
   .booking-card {
-    padding: 26px 20px;
+    padding: 24px 18px;
   }
   .pay-actions {
     flex-direction: column;
   }
   .pay-actions .btn {
     width: 100%;
+  }
+
+  /* 10. Compact 2-Column Footer on Mobile */
+  .v5-footer {
+    padding-top: 48px;
+  }
+  .v5-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 18px;
+  }
+  .v5-footer-grid > div:first-child,
+  .v5-footer-grid > div:last-child {
+    grid-column: 1 / -1;
+  }
+  .wa-float {
+    right: 16px;
+    bottom: 16px;
+    width: 54px;
+    height: 54px;
   }
 }

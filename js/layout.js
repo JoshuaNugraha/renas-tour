@@ -34,6 +34,7 @@
                 `<a href="${item.href}" class="v5-nav-link ${page === item.id ? 'active' : ''}">${item.label}</a>`
             )
             .join('')}
+          <a href="tours.html" class="btn btn-gold v5-nav-mobile-cta">Cari Paket Tour</a>
         </nav>
 
         <div class="v5-header-right">
