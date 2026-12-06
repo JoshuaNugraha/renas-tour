@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery Perjalanan — Renas Tour</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="gallery">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="exhibition-room">
+      <div class="wrap">
+        <div class="sec-bar" style="border-bottom: 1px solid var(--line-dark); padding-bottom: 30px; margin-bottom: 38px;">
+          <div>
+            <div class="hero-index" style="color: var(--gold); margin-bottom: 10px;">Arsip Visual</div>
+            <h1 style="font-size: clamp(2.1rem, 4.2vw, 3.4rem); font-weight: 800; line-height: 1.06;">
+              Gallery <span class="serif-accent" style="color: var(--gold);">Perjalanan</span>
+            </h1>
+          </div>
+
+          <div class="underline-tabs" id="v3-gal-tabs">
+            <button type="button" class="u-tab active" data-f="All" style="color: #fff;">Semua</button>
+            <button type="button" class="u-tab" data-f="Singapore" style="color: rgba(255,255,255,0.65);">Singapore</button>
+            <button type="button" class="u-tab" data-f="Thailand" style="color: rgba(255,255,255,0.65);">Thailand</button>
+            <button type="button" class="u-tab" data-f="Vietnam" style="color: rgba(255,255,255,0.65);">Vietnam</button>
+            <button type="button" class="u-tab" data-f="Peserta" style="color: rgba(255,255,255,0.65);">Momen Peserta</button>
+          </div>
+        </div>
+
+        <div class="ex-grid" id="v3-ex-grid">
+          <figure class="ex-item wide" data-cat="Singapore">
+            <img src="../assets/images/singapore-hero.jpg" alt="Senja Marina Bay Sands" />
+            <figcaption class="ex-cap">
+              <h4>Senja di Marina Bay Sands</h4>
+              <span style="font-size: 0.8rem; color: var(--gold);">Singapura</span>
+            </figcaption>
+          </figure>
+
+          <figure class="ex-item" data-cat="Singapore">
+            <img src="../assets/images/singapore-jewel.jpg" alt="Jewel Changi Rain Vortex" />
+            <figcaption class="ex-cap">
+              <h4>Jewel Changi Rain Vortex</h4>
+              <span style="font-size: 0.8rem; color: var(--gold);">Singapura</span>
+            </figcaption>
+          </figure>
+
+          <figure class="ex-item" data-cat="Thailand">
+            <img src="../assets/images/thailand-hero.jpg" alt="Wat Arun Bangkok" />
+            <figcaption class="ex-cap">
+              <h4>Matahari Terbenam Wat Arun</h4>
+              <span style="font-size: 0.8rem; color: var(--gold);">Bangkok, Thailand</span>
+            </figcaption>
+          </figure>
+
+          <figure class="ex-item" data-cat="Peserta">
+            <img src="../assets/images/travelers-group.jpg" alt="Rombongan Renas Tour" />
+            <figcaption class="ex-cap">
+              <h4>Kebersamaan Rombongan</h4>
+              <span style="font-size: 0.8rem; color: var(--gold);">Momen Peserta</span>
+            </figcaption>
+          </figure>
+
+          <figure class="ex-item" data-cat="Thailand">
+            <img src="../assets/images/thailand-island.jpg" alt="Phi Phi Island" />
+            <figcaption class="ex-cap">
+              <h4>Laguna Toska Phi Phi</h4>
+              <span style="font-size: 0.8rem; color: var(--gold);">Phuket, Thailand</span>
+            </figcaption>
+          </figure>
+
+          <figure class="ex-item half" data-cat="Vietnam">
+            <img src="../assets/images/vietnam-hero.jpg" alt="Ha Long Bay" />
+            <figcaption class="ex-cap">
+              <h4>Pagi Berkabut Ha Long Bay</h4>
+              <span style="font-size: 0.8rem; color: var(--gold);">Ha Long, Vietnam</span>
+            </figcaption>
+          </figure>
+
+          <figure class="ex-item half" data-cat="Vietnam">
+            <img src="../assets/images/vietnam-hoian.jpg" alt="Lampion Hoi An" />
+            <figcaption class="ex-cap">
+              <h4>Malam Lampion Hoi An</h4>
+              <span style="font-size: 0.8rem; color: var(--gold);">Hoi An, Vietnam</span>
+            </figcaption>
+          </figure>
+
+          <figure class="ex-item wide" data-cat="Vietnam">
+            <img src="../assets/images/vietnam-danang.jpg" alt="Golden Bridge Da Nang" />
+            <figcaption class="ex-cap">
+              <h4>Golden Bridge Ba Na Hills</h4>
+              <span style="font-size: 0.8rem; color: var(--gold);">Da Nang, Vietnam</span>
+            </figcaption>
+          </figure>
+
+          <figure class="ex-item" data-cat="Singapore">
+            <img src="../assets/images/singapore-hero.jpg" alt="Gardens by the Bay" />
+            <figcaption class="ex-cap">
+              <h4>Supertree Grove Malam</h4>
+              <span style="font-size: 0.8rem; color: var(--gold);">Singapura</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-bg" id="v3-lb" role="dialog" aria-modal="true" aria-label="Pratinjau Foto">
+    <div style="position: relative; text-align: center; max-width: 90vw;">
+      <img src="" alt="" id="v3-lb-img" style="max-width: 88vw; max-height: 78vh;" />
+      <p id="v3-lb-cap" style="color: #fff; margin-top: 12px; font-weight: 600;"></p>
+      <button type="button" class="sq-btn" id="v3-lb-close" aria-label="Tutup" style="position: absolute; top: -16px; right: -16px;">&times;</button>
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    (function initV3ExGallery() {
+      const tabs = document.querySelectorAll('#v3-gal-tabs .u-tab');
+      const items = document.querySelectorAll('#v3-ex-grid .ex-item');
+      const lb = document.getElementById('v3-lb');
+      const lbImg = document.getElementById('v3-lb-img');
+      const lbCap = document.getElementById('v3-lb-cap');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const f = tab.dataset.f;
+          tabs.forEach((t) => {
+            t.classList.remove('active');
+            t.style.color = 'rgba(255,255,255,0.65)';
+          });
+          tab.classList.add('active');
+          tab.style.color = '#fff';
+          items.forEach((item) => {
+            item.style.display = f === 'All' || item.dataset.cat === f ? '' : 'none';
+          });
+        });
+      });
+
+      items.forEach((item) => {
+        item.addEventListener('click', () => {
+          const img = item.querySelector('img');
+          lbImg.src = img.src;
+          lbImg.alt = img.alt;
+          lbCap.textContent = item.querySelector('h4')?.textContent || '';
+          lb.classList.add('open');
+        });
+      });
+
+      const close = () => lb.classList.remove('open');
+      document.getElementById('v3-lb-close').addEventListener('click', close);
+      lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pembayaran — Renas Tour</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="tours">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="arch-head" style="padding: 46px 0 32px;">
+      <div class="wrap">
+        <div class="hero-index" style="margin-bottom: 8px;">Checkout</div>
+        <h1>Konfirmasi &amp; <span class="serif-accent" style="color: var(--coral);">Pembayaran</span></h1>
+        <p>Lengkapi data pemesan dan pilih metode pembayaran untuk menyelesaikan pemesanan Anda.</p>
+      </div>
+    </section>
+
+    <section class="pad-section" style="padding-top: 44px;">
+      <div class="wrap">
+        <div class="detail-cols" style="grid-template-columns: 1.35fr 1fr;">
+          <!-- Left: Clean Architectural Form -->
+          <form id="v3-pay-form" style="border: 1px solid var(--line); padding: 34px; background: var(--white);">
+            <h2 style="font-size: 1.35rem; margin-bottom: 6px;">Data Pemesan</h2>
+            <p style="font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 24px;">
+              E-voucher dan panduan keberangkatan akan dikirim ke alamat email dan WhatsApp Anda.
+            </p>
+
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;">
+              <div style="grid-column: 1 / -1;">
+                <label for="v3-name" style="display: block; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px;">Nama Lengkap (Sesuai Paspor)</label>
+                <input type="text" id="v3-name" class="f-input" placeholder="Contoh: Rina Kartika Sari" required />
+              </div>
+              <div>
+                <label for="v3-email" style="display: block; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px;">Email</label>
+                <input type="email" id="v3-email" class="f-input" placeholder="nama@email.com" required />
+              </div>
+              <div>
+                <label for="v3-phone" style="display: block; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px;">Nomor WhatsApp</label>
+                <input type="tel" id="v3-phone" class="f-input" placeholder="0812-xxxx-xxxx" required />
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <label for="v3-note" style="display: block; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px;">Catatan Tambahan (Opsional)</label>
+                <input type="text" id="v3-note" class="f-input" placeholder="Permintaan kamar berdampingan atau menu khusus" />
+              </div>
+            </div>
+
+            <hr style="border: none; border-top: 1px solid var(--line); margin: 30px 0;" />
+
+            <h2 style="font-size: 1.35rem; margin-bottom: 16px;">Metode Pembayaran</h2>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+              <label style="display: flex; align-items: center; gap: 10px; padding: 14px; border: 1px solid var(--line); cursor: pointer;">
+                <input type="radio" name="v3-method" value="BCA Virtual Account" checked style="accent-color: var(--coral);" />
+                <span><strong style="display: block; font-size: 0.92rem;">BCA Virtual Account</strong><small style="color: var(--ink-muted);">Verifikasi otomatis</small></span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 10px; padding: 14px; border: 1px solid var(--line); cursor: pointer;">
+                <input type="radio" name="v3-method" value="Mandiri Virtual Account" style="accent-color: var(--coral);" />
+                <span><strong style="display: block; font-size: 0.92rem;">Mandiri Virtual Account</strong><small style="color: var(--ink-muted);">Livin' &amp; ATM</small></span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 10px; padding: 14px; border: 1px solid var(--line); cursor: pointer;">
+                <input type="radio" name="v3-method" value="QRIS" style="accent-color: var(--coral);" />
+                <span><strong style="display: block; font-size: 0.92rem;">QRIS</strong><small style="color: var(--ink-muted);">Semua Bank &amp; E-Wallet</small></span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 10px; padding: 14px; border: 1px solid var(--line); cursor: pointer;">
+                <input type="radio" name="v3-method" value="Kartu Kredit Visa / Mastercard" style="accent-color: var(--coral);" />
+                <span><strong style="display: block; font-size: 0.92rem;">Kartu Kredit</strong><small style="color: var(--ink-muted);">Visa &amp; Mastercard</small></span>
+              </label>
+            </div>
+
+            <div style="margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap;">
+              <button type="submit" class="btn btn-coral" style="flex: 1; padding: 15px;">Konfirmasi &amp; Bayar</button>
+              <a href="tour-detail.html" class="btn btn-ghost">Ubah Jadwal</a>
+            </div>
+          </form>
+
+          <!-- Right: Dark Obsidian Receipt Summary -->
+          <aside class="obsidian-panel">
+            <div style="font-family: var(--font-head); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold); margin-bottom: 16px;">
+              Ringkasan Pesanan
+            </div>
+            <img src="../assets/images/singapore-hero.jpg" alt="Singapore Iconic Discovery" style="aspect-ratio: 16/9; object-fit: cover; margin-bottom: 18px;" />
+
+            <div style="font-family: var(--font-head); font-size: 1.18rem; font-weight: 700; margin-bottom: 16px;" id="s-title">
+              Singapore Iconic Discovery 4H3M
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 11px; font-size: 0.9rem; color: rgba(255,255,255,0.72);">
+              <div style="display: flex; justify-content: space-between;">
+                <span>Tanggal</span>
+                <strong style="color: #fff;" id="s-date">18 – 21 Desember 2026</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span>Maskapai</span>
+                <strong style="color: #fff;" id="s-air">Singapore Airlines</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span>Durasi</span>
+                <strong style="color: #fff;" id="s-dur">4 Hari 3 Malam</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span>Peserta</span>
+                <strong style="color: #fff;" id="s-pax">2 Dewasa, 0 Anak</strong>
+              </div>
+            </div>
+
+            <div style="border-top: 1px solid var(--line-dark); margin-top: 20px; padding-top: 18px; display: flex; justify-content: space-between; align-items: center;">
+              <span style="color: rgba(255,255,255,0.68);">Total Tagihan</span>
+              <strong style="font-family: var(--font-head); font-size: 1.5rem; color: var(--gold);" id="s-total">Rp 17.800.000</strong>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Static Confirmation Modal -->
+  <div class="modal-bg" id="v3-pay-modal" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width: 460px; text-align: center;">
+      <div class="modal-body" style="padding: 38px 28px;">
+        <div style="width: 58px; height: 58px; background: var(--coral); color: #fff; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; font-size: 1.5rem;">&#10003;</div>
+        <h3 style="color: var(--obsidian); font-size: 1.35rem; margin-bottom: 8px;">Pemesanan Tercatat</h3>
+        <p id="v3-pay-msg" style="margin-bottom: 18px;">Instruksi pembayaran telah dibuat (simulasi statis).</p>
+        <div style="background: var(--stone); padding: 12px; margin-bottom: 22px; font-size: 0.9rem;">
+          Kode Booking: <strong style="color: var(--coral);">RNS-V3-7721</strong>
+        </div>
+        <a href="index.html" class="btn btn-dark" style="width: 100%;">Kembali ke Home</a>
+      </div>
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    (function initV3Pay() {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('renasV3Booking') || 'null');
+        if (saved) {
+          document.getElementById('s-title').textContent = saved.title;
+          document.getElementById('s-date').textContent = saved.date;
+          document.getElementById('s-air').textContent = saved.airline;
+          document.getElementById('s-dur').textContent = saved.duration;
+          document.getElementById('s-pax').textContent = `${saved.adults} Dewasa, ${saved.children} Anak`;
+          document.getElementById('s-total').textContent = formatIDR(saved.total);
+        }
+      } catch (e) {}
+
+      const form = document.getElementById('v3-pay-form');
+      const modal = document.getElementById('v3-pay-modal');
+      const msg = document.getElementById('v3-pay-msg');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('v3-name').value.trim();
+        const method = document.querySelector('input[name="v3-method"]:checked')?.value || 'BCA Virtual Account';
+        msg.textContent = `Terima kasih, ${name}. Instruksi pembayaran via ${method} telah disiapkan (tampilan statis).`;
+        modal.classList.add('open');
+      });
+
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+    })();
+  </script>
+</body>
+</html>

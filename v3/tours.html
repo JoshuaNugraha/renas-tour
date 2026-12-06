@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Paket Tour — Renas Tour</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="tours">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="arch-head">
+      <div class="wrap">
+        <div class="hero-index" style="margin-bottom: 10px;">Katalog Perjalanan</div>
+        <h1>Eksplorasi <span class="serif-accent" style="color: var(--coral);">Asia Tenggara</span></h1>
+        <p>Saring jadwal keberangkatan menuju Singapura, Thailand, dan Vietnam berdasarkan bulan, durasi, serta anggaran Anda.</p>
+      </div>
+    </section>
+
+    <section class="pad-section" style="padding-top: 24px;">
+      <div class="wrap">
+        <!-- Top Filter Ribbon: Search, Category (Singapore/Thailand/Vietnam), Month (Jan-Des + Tahun) -->
+        <div class="filter-ribbon">
+          <input type="search" id="v3-search" class="f-input" placeholder="Cari tujuan, kota, maskapai, atau nama paket..." />
+
+          <div class="underline-tabs" id="v3-cats" role="tablist" aria-label="Filter Negara">
+            <button type="button" class="u-tab active" data-cat="All">Semua</button>
+            <button type="button" class="u-tab" data-cat="Singapore">Singapore</button>
+            <button type="button" class="u-tab" data-cat="Thailand">Thailand</button>
+            <button type="button" class="u-tab" data-cat="Vietnam">Vietnam</button>
+          </div>
+
+          <select id="v3-month" class="f-select" aria-label="Filter Bulan">
+            <option value="All">Semua Bulan (2026–2027)</option>
+            <option value="2026-12">Desember 2026</option>
+            <option value="2027-01">Januari 2027</option>
+            <option value="2027-02">Februari 2027</option>
+            <option value="2027-03">Maret 2027</option>
+            <option value="2027-04">April 2027</option>
+            <option value="2027-05">Mei 2027</option>
+            <option value="2027-06">Juni 2027</option>
+            <option value="2027-07">Juli 2027</option>
+            <option value="2027-08">Agustus 2027</option>
+            <option value="2027-09">September 2027</option>
+            <option value="2027-10">Oktober 2027</option>
+            <option value="2027-11">November 2027</option>
+            <option value="2027-12">Desember 2027</option>
+          </select>
+        </div>
+
+        <div class="tours-split">
+          <!-- Minimal Hairline Sidebar: Range Harga & Berapa Lama -->
+          <aside class="minimal-sidebar" aria-label="Filter Sidebar">
+            <div class="side-sec">
+              <h4>Range Harga Maksimal</h4>
+              <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; color: var(--coral); margin-bottom: 10px;">
+                <span>Rp 6.000.000</span>
+                <span id="v3-price-out">Rp 12.000.000</span>
+              </div>
+              <input type="range" id="v3-price" min="6500000" max="12000000" step="250000" value="12000000" style="width: 100%; accent-color: var(--coral); cursor: pointer;" />
+            </div>
+
+            <div class="side-sec">
+              <h4>Berapa Lama</h4>
+              <label class="chk-line">
+                <input type="checkbox" class="v3-dur" value="3" />
+                <span>3 Hari 2 Malam</span>
+              </label>
+              <label class="chk-line">
+                <input type="checkbox" class="v3-dur" value="4" />
+                <span>4 Hari 3 Malam</span>
+              </label>
+              <label class="chk-line">
+                <input type="checkbox" class="v3-dur" value="5" />
+                <span>5 Hari 4 Malam</span>
+              </label>
+            </div>
+
+            <button type="button" id="v3-reset" class="btn btn-ghost" style="width: 100%;">Reset Filter</button>
+          </aside>
+
+          <!-- Horizontal OTA Tour List -->
+          <div>
+            <div style="margin-bottom: 18px; font-size: 0.9rem; color: var(--ink-muted);" id="v3-count">Menampilkan 6 paket tour</div>
+            <div class="ota-list" id="v3-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    (function initV3OtaTours() {
+      const listEl = document.getElementById('v3-list');
+      const countEl = document.getElementById('v3-count');
+      const searchEl = document.getElementById('v3-search');
+      const monthEl = document.getElementById('v3-month');
+      const priceEl = document.getElementById('v3-price');
+      const priceOut = document.getElementById('v3-price-out');
+      const catBtns = document.querySelectorAll('#v3-cats .u-tab');
+      const durChecks = document.querySelectorAll('.v3-dur');
+
+      let activeCat = 'All';
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('q')) searchEl.value = params.get('q');
+      if (params.get('month')) monthEl.value = params.get('month');
+      const urlCat = params.get('cat');
+      if (urlCat && ['Singapore', 'Thailand', 'Vietnam'].includes(urlCat)) {
+        activeCat = urlCat;
+        catBtns.forEach((b) => b.classList.toggle('active', b.dataset.cat === activeCat));
+      }
+
+      function render() {
+        const q = searchEl.value.trim().toLowerCase();
+        const maxPrice = Number(priceEl.value);
+        const month = monthEl.value;
+        const durs = Array.from(durChecks).filter((c) => c.checked).map((c) => Number(c.value));
+
+        priceOut.textContent = formatIDR(maxPrice);
+
+        const filtered = RENAS_TOURS.filter((t) => {
+          if (activeCat !== 'All' && t.category !== activeCat) return false;
+          if (t.price > maxPrice) return false;
+          if (month !== 'All' && !t.months.includes(month)) return false;
+          if (durs.length && !durs.includes(t.durationDays)) return false;
+          if (q && !`${t.title} ${t.category} ${t.shortDesc} ${t.airline}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        countEl.textContent = `Menampilkan ${filtered.length} paket tour`;
+
+        if (!filtered.length) {
+          listEl.innerHTML = `
+            <div style="border: 1px dashed var(--line); padding: 52px 24px; text-align: center; color: var(--ink-muted);">
+              <h3 style="color: var(--obsidian); margin-bottom: 8px;">Belum ada paket yang cocok</h3>
+              <p>Silakan sesuaikan filter harga, bulan keberangkatan, atau kata kunci pencarian.</p>
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = filtered
+          .map((t) => {
+            const tag = t.clickable ? 'a' : 'article';
+            const href = t.clickable ? 'href="tour-detail.html"' : '';
+            const cls = t.clickable ? '' : 'is-static';
+            return `
+              <${tag} ${href} class="ota-card ${cls}" ${!t.clickable ? 'data-static="1"' : ''}>
+                <div class="ota-thumb">
+                  <img src="${t.image}" alt="${t.title}" />
+                </div>
+                <div class="ota-body">
+                  <div>
+                    <div class="mag-country">${t.category} &bull; ${t.durationLabel} &bull; ${t.airline}</div>
+                    <h3 class="mag-title" style="font-size: 1.32rem;">${t.title}</h3>
+                    <p style="font-size: 0.92rem; color: var(--ink-muted); margin-top: 6px;">${t.shortDesc}</p>
+                  </div>
+                  <div class="ota-foot">
+                    <div>
+                      <span style="display: block; font-size: 0.76rem; color: var(--ink-muted);">Mulai dari / peserta</span>
+                      <span class="mag-price" style="font-size: 1.4rem;">${formatIDR(t.price)}</span>
+                    </div>
+                    <span style="font-family: var(--font-head); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: ${t.clickable ? 'var(--coral)' : 'var(--ink-muted)'};">
+                      ${t.clickable ? 'Lihat Detail &rarr;' : 'Tampilan Statis'}
+                    </span>
+                  </div>
+                </div>
+              </${tag}>
+            `;
+          })
+          .join('');
+
+        listEl.querySelectorAll('[data-static]').forEach((el) => {
+          el.addEventListener('click', () => {
+            showToast('Paket ini tampilan statis. Klik "Singapore Iconic Discovery 4H3M" untuk melihat detail.');
+          });
+        });
+      }
+
+      catBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.cat;
+          catBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          render();
+        });
+      });
+
+      searchEl.addEventListener('input', render);
+      monthEl.addEventListener('change', render);
+      priceEl.addEventListener('input', render);
+      durChecks.forEach((c) => c.addEventListener('change', render));
+
+      document.getElementById('v3-reset').addEventListener('click', () => {
+        activeCat = 'All';
+        catBtns.forEach((b) => b.classList.toggle('active', b.dataset.cat === 'All'));
+        searchEl.value = '';
+        monthEl.value = 'All';
+        priceEl.value = 12000000;
+        durChecks.forEach((c) => (c.checked = false));
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

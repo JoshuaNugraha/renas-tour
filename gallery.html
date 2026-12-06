@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery Perjalanan — Renas Tour</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="gallery">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <img src="assets/images/vietnam-hoian.jpg" alt="Gallery Renas Tour" class="page-hero-bg" />
+      <div class="container">
+        <h1>Gallery <span class="serif-italic">Perjalanan</span></h1>
+        <p>
+          Potret destinasi dan kehangatan momen peserta Renas Tour di Singapura, Thailand, dan Vietnam.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 44px;">
+      <div class="container">
+        <div style="display: flex; justify-content: center; margin-bottom: 34px;">
+          <div class="category-tabs" id="gallery-tabs">
+            <button class="cat-tab active" data-filter="All">Semua</button>
+            <button class="cat-tab" data-filter="Singapore">Singapore</button>
+            <button class="cat-tab" data-filter="Thailand">Thailand</button>
+            <button class="cat-tab" data-filter="Vietnam">Vietnam</button>
+            <button class="cat-tab" data-filter="Peserta">Momen Peserta</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <figure class="gallery-item wide" data-cat="Singapore">
+            <img src="assets/images/singapore-hero.jpg" alt="Senja di Marina Bay Sands" />
+            <figcaption class="gallery-caption">
+              <h4>Senja di Marina Bay Sands</h4>
+              <span>Singapura</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-cat="Singapore">
+            <img src="assets/images/singapore-jewel.jpg" alt="Jewel Changi Rain Vortex" />
+            <figcaption class="gallery-caption">
+              <h4>Jewel Changi Rain Vortex</h4>
+              <span>Singapura</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-cat="Thailand">
+            <img src="assets/images/thailand-hero.jpg" alt="Matahari Terbenam di Wat Arun" />
+            <figcaption class="gallery-caption">
+              <h4>Matahari Terbenam di Wat Arun</h4>
+              <span>Bangkok, Thailand</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-cat="Thailand">
+            <img src="assets/images/thailand-island.jpg" alt="Laguna Toska Phi Phi Islands" />
+            <figcaption class="gallery-caption">
+              <h4>Laguna Toska Phi Phi Islands</h4>
+              <span>Phuket, Thailand</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-cat="Peserta">
+            <img src="assets/images/travelers-group.jpg" alt="Kebersamaan Rombongan Renas Tour" />
+            <figcaption class="gallery-caption">
+              <h4>Kebersamaan Sahabat Renas Tour</h4>
+              <span>Momen Peserta</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-cat="Vietnam">
+            <img src="assets/images/vietnam-danang.jpg" alt="Golden Bridge Ba Na Hills" />
+            <figcaption class="gallery-caption">
+              <h4>Golden Bridge Ba Na Hills</h4>
+              <span>Da Nang, Vietnam</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item wide" data-cat="Vietnam">
+            <img src="assets/images/vietnam-hero.jpg" alt="Pagi Berkabut di Ha Long Bay" />
+            <figcaption class="gallery-caption">
+              <h4>Pagi Berkabut di Ha Long Bay</h4>
+              <span>Ha Long, Vietnam</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-cat="Vietnam">
+            <img src="assets/images/vietnam-hoian.jpg" alt="Malam Lampion di Hoi An" />
+            <figcaption class="gallery-caption">
+              <h4>Malam Lampion di Hoi An</h4>
+              <span>Hoi An, Vietnam</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau Foto">
+    <div style="position: relative; text-align: center;">
+      <img src="" alt="" id="lightbox-img" class="lightbox-img" />
+      <p id="lightbox-caption" style="color: #fff; margin-top: 14px; font-weight: 600;"></p>
+      <button type="button" class="modal-close" id="lightbox-close" aria-label="Tutup foto" style="position: absolute; top: -16px; right: -16px;">&times;</button>
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    (function initGallery() {
+      const tabs = document.querySelectorAll('#gallery-tabs .cat-tab');
+      const items = document.querySelectorAll('#gallery-grid .gallery-item');
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const lightboxClose = document.getElementById('lightbox-close');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const filter = tab.dataset.filter;
+          tabs.forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+
+          items.forEach((item) => {
+            const match = filter === 'All' || item.dataset.cat === filter;
+            item.style.display = match ? '' : 'none';
+          });
+        });
+      });
+
+      items.forEach((item) => {
+        item.addEventListener('click', () => {
+          const img = item.querySelector('img');
+          const title = item.querySelector('h4')?.textContent || '';
+          lightboxImg.src = img.src;
+          lightboxImg.alt = img.alt;
+          lightboxCaption.textContent = title;
+          lightbox.classList.add('open');
+        });
+      });
+
+      const closeBox = () => lightbox.classList.remove('open');
+      lightboxClose.addEventListener('click', closeBox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeBox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeBox();
+      });
+    })();
+  </script>
+</body>
+</html>

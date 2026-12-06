@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Renas Tour — Perjalanan Terkurasi Singapura, Thailand &amp; Vietnam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="home">
+  <header id="site-header"></header>
+
+  <main>
+    <!-- 1. FULL-WIDTH HERO SLIDER DENGAN CAPTION -->
+    <section class="hero-full" aria-label="Destinasi Unggulan">
+      <div class="hero-slide-full active">
+        <img src="../assets/images/singapore-hero.jpg" alt="Marina Bay Sands Singapura" />
+        <div class="hero-full-scrim"></div>
+        <div class="wrap hero-full-content">
+          <div class="hero-index">Singapura &bull; 4 Hari 3 Malam</div>
+          <h1 class="hero-h1">Senja Ikonik di <span class="serif-accent">Marina Bay</span></h1>
+          <p class="hero-p">
+            Terbang nyaman bersama Singapore Airlines menjelajahi Gardens by the Bay, Jewel Changi, hingga Sentosa Island dalam jadwal yang seimbang.
+          </p>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="tour-detail.html" class="btn btn-coral">Lihat Detail Paket</a>
+            <a href="tours.html" class="btn btn-ghost-light">Semua Tour</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-slide-full">
+        <img src="../assets/images/thailand-hero.jpg" alt="Wat Arun Bangkok Thailand" />
+        <div class="hero-full-scrim"></div>
+        <div class="wrap hero-full-content">
+          <div class="hero-index">Thailand &bull; 5 Hari 4 Malam</div>
+          <h1 class="hero-h1">Kilau Budaya <span class="serif-accent">Bangkok</span> &amp; Pulau Tropis</h1>
+          <p class="hero-p">
+            Dari siluet Wat Arun di tepi sungai Chao Phraya hingga laguna biru jernih Phi Phi Islands — penuh kehangatan dan warna.
+          </p>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="tours.html?cat=Thailand" class="btn btn-coral">Lihat Tour Thailand</a>
+            <a href="gallery.html" class="btn btn-ghost-light">Galeri Foto</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-slide-full">
+        <img src="../assets/images/vietnam-hero.jpg" alt="Ha Long Bay Vietnam" />
+        <div class="hero-full-scrim"></div>
+        <div class="wrap hero-full-content">
+          <div class="hero-index">Vietnam &bull; 5 Hari 4 Malam</div>
+          <h1 class="hero-h1">Pelayaran Pagi di <span class="serif-accent">Ha Long Bay</span></h1>
+          <p class="hero-p">
+            Menyusuri ribuan pulau kapur zamrud di utara Vietnam, jembatan tangan Ba Na Hills, hingga malam penuh lampion di Hoi An.
+          </p>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="tours.html?cat=Vietnam" class="btn btn-coral">Lihat Tour Vietnam</a>
+            <a href="company-profile.html" class="btn btn-ghost-light">Tentang Kami</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-bottom-bar">
+        <div class="wrap hero-bottom-inner">
+          <form class="hero-search-dock" id="hero-quick-search">
+            <input type="text" id="hq-text" placeholder="Cari kota atau paket tour..." />
+            <select id="hq-cat" aria-label="Pilih Negara">
+              <option value="All">Semua Negara</option>
+              <option value="Singapore">Singapore</option>
+              <option value="Thailand">Thailand</option>
+              <option value="Vietnam">Vietnam</option>
+            </select>
+            <button type="submit" class="btn btn-gold" style="padding: 0 22px;">Cari</button>
+          </form>
+
+          <div class="ctrl-arrows">
+            <span id="hero-num" style="font-family: var(--font-head); font-weight: 700; letter-spacing: 0.12em; color: #fff; margin-right: 8px;">01 / 03</span>
+            <button type="button" class="sq-btn dark-ghost" id="h-prev" aria-label="Slide sebelumnya">&larr;</button>
+            <button type="button" class="sq-btn dark-ghost" id="h-next" aria-label="Slide berikutnya">&rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. EDUKASI TOUR (Full-Width Obsidian Editorial Strip) -->
+    <section class="edu-band">
+      <div class="wrap">
+        <div class="edu-header-row">
+          <h2 class="edu-h2">Tiga Bekal Singkat<br />Sebelum <span class="serif-accent" style="color: var(--gold);">Berangkat</span></h2>
+          <p style="color: rgba(255,255,255,0.68); max-width: 420px; font-size: 0.96rem;">
+            Panduan praktis dari tim operasional Renas Tour agar perjalanan luar negeri berjalan lancar tanpa hambatan dokumen maupun jadwal.
+          </p>
+        </div>
+
+        <div class="edu-columns">
+          <article class="edu-col">
+            <div class="edu-big-num">01</div>
+            <h3>Masa Berlaku Paspor &amp; Bebas Visa</h3>
+            <p>
+              Pastikan paspor aktif minimal 6 bulan sebelum tanggal pulang. Wisatawan Indonesia menikmati bebas visa wisata hingga 30 hari di Singapura, Thailand, dan Vietnam.
+            </p>
+          </article>
+
+          <article class="edu-col">
+            <div class="edu-big-num">02</div>
+            <h3>Sesuaikan Musim &amp; Ritme Rombongan</h3>
+            <p>
+              Pilih cuaca sejuk November–Maret untuk Thailand &amp; Vietnam, atau atraksi keluarga sepanjang tahun di Singapura dengan waktu istirahat yang manusiawi.
+            </p>
+          </article>
+
+          <article class="edu-col">
+            <div class="edu-big-num">03</div>
+            <h3>Transparansi Maskapai &amp; Hotel</h3>
+            <p>
+              Seluruh paket Renas Tour mencantumkan maskapai, lokasi akomodasi, serta rincian itinerary harian sejak awal agar Anda tenang merencanakan anggaran.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SLIDER LIST PAKET TOUR (Magazine Spread + Live Progress Bar) -->
+    <section class="pad-section">
+      <div class="wrap">
+        <div class="sec-bar">
+          <div>
+            <h2 class="sec-h2">Paket <span class="serif-accent" style="color: var(--coral);">Pilihan</span> Musim Ini</h2>
+          </div>
+          <div style="display: flex; align-items: center; gap: 22px; flex-wrap: wrap;">
+            <div class="underline-tabs" id="home-rail-tabs">
+              <button type="button" class="u-tab active" data-cat="All">Semua</button>
+              <button type="button" class="u-tab" data-cat="Singapore">Singapore</button>
+              <button type="button" class="u-tab" data-cat="Thailand">Thailand</button>
+              <button type="button" class="u-tab" data-cat="Vietnam">Vietnam</button>
+            </div>
+            <div class="ctrl-arrows">
+              <button type="button" class="sq-btn" id="rail-prev" aria-label="Geser kiri">&larr;</button>
+              <button type="button" class="sq-btn" id="rail-next" aria-label="Geser kanan">&rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rail-track" id="v3-rail"></div>
+
+        <div class="rail-progress-wrap" aria-hidden="true">
+          <div class="rail-progress-fill" id="rail-progress"></div>
+        </div>
+
+        <div style="margin-top: 34px; display: flex; justify-content: flex-end;">
+          <a href="tours.html" class="btn btn-ghost">Lihat Seluruh Jadwal &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FULL-BLEED 50/50 SPLIT CTA BAND -->
+    <section class="split-cta">
+      <div class="split-cta-media">
+        <img src="../assets/images/vietnam-hoian.jpg" alt="Malam Lampion Hoi An" />
+      </div>
+      <div class="split-cta-body">
+        <h2>Siap Merancang Perjalanan <span class="serif-accent">Berikutnya?</span></h2>
+        <p>
+          Baik untuk liburan keluarga, bulan madu, maupun rombongan perusahaan — tim konsultan Renas Tour siap menyusun jadwal terbaik sesuai anggaran Anda.
+        </p>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="tours.html" class="btn btn-dark">Eksplor Paket Tour</a>
+          <a href="https://wa.me/6281288009911?text=Halo%20Renas%20Tour%2C%20saya%20ingin%20konsultasi%20liburan." target="_blank" rel="noopener" class="btn btn-ghost-light">Chat WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. INTERACTIVE SPOTLIGHT TESTIMONY -->
+    <section class="testi-stage">
+      <div class="wrap">
+        <div class="testi-spotlight">
+          <div style="font-family: var(--font-head); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--coral); margin-bottom: 18px;">
+            Cerita Peserta Renas Tour
+          </div>
+
+          <blockquote class="testi-big-quote" id="spotlight-quote">
+            “Itinerary Singapura 4 hari terasa sangat pas untuk membawa orang tua dan anak-anak. Hotel strategis, jadwal santai, dan tour leader sabar mendampingi sejak bandara.”
+          </blockquote>
+
+          <div class="testi-switcher" id="testi-tabs">
+            <button type="button" class="testi-tab active" data-t="0">
+              <span class="testi-dot">DR</span>
+              <span>
+                <strong style="display: block; font-size: 0.9rem; color: var(--obsidian);">Dina Rahmawati</strong>
+                <small style="color: var(--ink-muted);">Singapore Iconic 4H3M</small>
+              </span>
+            </button>
+
+            <button type="button" class="testi-tab" data-t="1">
+              <span class="testi-dot">BP</span>
+              <span>
+                <strong style="display: block; font-size: 0.9rem; color: var(--obsidian);">Budi Prakoso</strong>
+                <small style="color: var(--ink-muted);">Hanoi &amp; Ha Long Bay 5H4M</small>
+              </span>
+            </button>
+
+            <button type="button" class="testi-tab" data-t="2">
+              <span class="testi-dot">NS</span>
+              <span>
+                <strong style="display: block; font-size: 0.9rem; color: var(--obsidian);">Nadia Salsabila</strong>
+                <small style="color: var(--ink-muted);">Bangkok &amp; Pattaya 5H4M</small>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    // Full-Width Hero Slider
+    (function initFullHero() {
+      const slides = document.querySelectorAll('.hero-slide-full');
+      const numEl = document.getElementById('hero-num');
+      let cur = 0;
+      let timer;
+
+      function go(n) {
+        slides[cur].classList.remove('active');
+        cur = (n + slides.length) % slides.length;
+        slides[cur].classList.add('active');
+        numEl.textContent = `0${cur + 1} / 0${slides.length}`;
+      }
+
+      function auto() {
+        clearInterval(timer);
+        timer = setInterval(() => go(cur + 1), 6200);
+      }
+
+      document.getElementById('h-next').addEventListener('click', () => { go(cur + 1); auto(); });
+      document.getElementById('h-prev').addEventListener('click', () => { go(cur - 1); auto(); });
+      auto();
+    })();
+
+    // Hero quick search -> tours.html
+    document.getElementById('hero-quick-search').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const params = new URLSearchParams();
+      const q = document.getElementById('hq-text').value.trim();
+      const cat = document.getElementById('hq-cat').value;
+      if (q) params.set('q', q);
+      if (cat !== 'All') params.set('cat', cat);
+      window.location.href = params.toString() ? `tours.html?${params}` : 'tours.html';
+    });
+
+    // Magazine Rail Slider + Live Progress Bar
+    (function initMagRail() {
+      const rail = document.getElementById('v3-rail');
+      const bar = document.getElementById('rail-progress');
+      const tabs = document.querySelectorAll('#home-rail-tabs .u-tab');
+
+      function updateProgress() {
+        const max = rail.scrollWidth - rail.clientWidth;
+        if (max <= 0) { bar.style.width = '100%'; return; }
+        const pct = Math.min(100, Math.max(20, (rail.scrollLeft / max) * 100));
+        bar.style.width = pct + '%';
+      }
+
+      function render(cat) {
+        const list = cat === 'All' ? RENAS_TOURS : RENAS_TOURS.filter((t) => t.category === cat);
+        rail.innerHTML = list.map((t) => {
+          const tag = t.clickable ? 'a' : 'article';
+          const href = t.clickable ? 'href="tour-detail.html"' : '';
+          const cls = t.clickable ? '' : 'is-static';
+          return `
+            <${tag} ${href} class="mag-card ${cls}" ${!t.clickable ? 'data-static="1"' : ''}>
+              <div class="mag-thumb">
+                <img src="${t.image}" alt="${t.title}" />
+              </div>
+              <div class="mag-country">${t.category} &bull; ${t.durationLabel}</div>
+              <h3 class="mag-title">${t.title}</h3>
+              <p class="mag-desc">${t.shortDesc}</p>
+              <div class="mag-foot">
+                <span class="mag-price">${formatIDR(t.price)}</span>
+                <span class="mag-meta">${t.airline}</span>
+              </div>
+            </${tag}>
+          `;
+        }).join('');
+
+        rail.querySelectorAll('[data-static]').forEach((el) => {
+          el.addEventListener('click', () => {
+            showToast('Halaman detail aktif tersedia pada paket Singapore Iconic Discovery 4H3M.');
+          });
+        });
+
+        rail.scrollTo({ left: 0 });
+        setTimeout(updateProgress, 60);
+      }
+
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          tabs.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          render(btn.dataset.cat);
+        });
+      });
+
+      rail.addEventListener('scroll', updateProgress);
+      const step = () => Math.max(rail.clientWidth * 0.65, 320);
+      document.getElementById('rail-next').addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' }));
+      document.getElementById('rail-prev').addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
+
+      render('All');
+    })();
+
+    // Interactive Spotlight Testimonials
+    (function initSpotlightTesti() {
+      const quotes = [
+        '“Itinerary Singapura 4 hari terasa sangat pas untuk membawa orang tua dan anak-anak. Hotel strategis, jadwal santai, dan tour leader sabar mendampingi sejak bandara.”',
+        '“Pelayaran di Ha Long Bay dan malam penuh lampion di Hoi An benar-benar tak terlupakan. Semua restoran pilihan Renas Tour bersih dan cocok di lidah keluarga kami.”',
+        '“Company outing 28 orang ke Bangkok dan Pattaya berjalan sangat tertib. Transparansi harga jelas sejak awal dan setiap jadwal tepat waktu tanpa tergesa-gesa.”'
+      ];
+      const qEl = document.getElementById('spotlight-quote');
+      const btns = document.querySelectorAll('#testi-tabs .testi-tab');
+      btns.forEach((b) => {
+        b.addEventListener('click', () => {
+          btns.forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
+          qEl.textContent = quotes[Number(b.dataset.t)];
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

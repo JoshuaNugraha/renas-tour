@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Singapore Iconic Discovery 4H3M — Renas Tour</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="tours">
+  <header id="site-header"></header>
+
+  <main class="section" style="padding-top: 38px;">
+    <div class="container">
+      <div style="margin-bottom: 20px;">
+        <a href="tours.html" style="font-weight: 600; font-size: 0.92rem; color: var(--emerald);">&larr; Kembali ke Daftar Paket Tour</a>
+      </div>
+
+      <div class="detail-wrap">
+        <!-- Left: Photo Slider, Details, Specs, Day-by-Day Tabbed Itinerary -->
+        <div>
+          <div class="detail-carousel" id="v4-carousel">
+            <img src="../assets/images/singapore-hero.jpg" alt="Marina Bay Sands Singapura" class="active" />
+            <img src="../assets/images/singapore-jewel.jpg" alt="Jewel Changi Rain Vortex" />
+            <img src="../assets/images/travelers-group.jpg" alt="Peserta Renas Tour" />
+            <img src="../assets/images/thailand-island.jpg" alt="Wisata Asia Tenggara" />
+
+            <div class="round-nav" style="position: absolute; right: 16px; bottom: 16px;">
+              <button type="button" class="round-btn" id="v4-prev" aria-label="Foto sebelumnya">&larr;</button>
+              <button type="button" class="round-btn" id="v4-next" aria-label="Foto berikutnya">&rarr;</button>
+            </div>
+          </div>
+
+          <div class="detail-thumbs" id="v4-thumbs">
+            <button type="button" class="d-thumb active" data-i="0"><img src="../assets/images/singapore-hero.jpg" alt="Slide 1" /></button>
+            <button type="button" class="d-thumb" data-i="1"><img src="../assets/images/singapore-jewel.jpg" alt="Slide 2" /></button>
+            <button type="button" class="d-thumb" data-i="2"><img src="../assets/images/travelers-group.jpg" alt="Slide 3" /></button>
+            <button type="button" class="d-thumb" data-i="3"><img src="../assets/images/thailand-island.jpg" alt="Slide 4" /></button>
+          </div>
+
+          <h1 class="sec-heading" style="font-size: clamp(1.9rem, 3.3vw, 2.75rem); margin-bottom: 14px;">
+            Singapore Iconic <span class="journal-italic">Discovery</span> 4H3M
+          </h1>
+          <p style="color: var(--ink-muted); font-size: 0.99rem;">
+            Perjalanan 4 hari 3 malam yang memadukan ikon modern Singapura, taman tropis kelas dunia, serta hiburan keluarga di Sentosa Island. Termasuk penerbangan pulang-pergi Singapore Airlines, hotel bintang 4 strategis, transportasi wisata eksklusif, dan pendampingan penuh tour leader.
+          </p>
+
+          <!-- Specs: Airlines, Berapa Hari, Berapa Negara -->
+          <div class="spec-row">
+            <div class="spec-card">
+              <small>Airlines</small>
+              <strong>Singapore Airlines</strong>
+            </div>
+            <div class="spec-card">
+              <small>Durasi Tour</small>
+              <strong>4 Hari 3 Malam</strong>
+            </div>
+            <div class="spec-card">
+              <small>Negara</small>
+              <strong>1 Negara (Singapura)</strong>
+            </div>
+          </div>
+
+          <!-- Interactive Journey Itinerary -->
+          <h2 style="font-size: 1.5rem; color: var(--emerald);">Itinerary Perjalanan</h2>
+          <div class="day-tabs" id="day-filter-tabs">
+            <button type="button" class="chip-tab active" data-day="all">Semua Hari</button>
+            <button type="button" class="chip-tab" data-day="1">Hari 1</button>
+            <button type="button" class="chip-tab" data-day="2">Hari 2</button>
+            <button type="button" class="chip-tab" data-day="3">Hari 3</button>
+            <button type="button" class="chip-tab" data-day="4">Hari 4</button>
+          </div>
+
+          <div id="itinerary-cards">
+            <article class="day-card" data-day="1">
+              <div class="story-kicker" style="margin-bottom: 4px;">Hari 1</div>
+              <h4>Jakarta – Singapore Changi Airport – Jewel Changi – Check-in Hotel</h4>
+              <p>
+                Peserta berkumpul di Bandara Internasional Soekarno-Hatta untuk penerbangan langsung menuju Singapura bersama Singapore Airlines. Setibanya di Changi Airport, Anda akan diajak mengunjungi air terjun indoor Rain Vortex di Jewel Changi dan bersantap siang, lalu menuju hotel di pusat kota untuk check-in dan beristirahat.
+              </p>
+            </article>
+
+            <article class="day-card" data-day="2">
+              <div class="story-kicker" style="margin-bottom: 4px;">Hari 2</div>
+              <h4>Merlion Park – Gardens by the Bay – Marina Bay Sands</h4>
+              <p>
+                Setelah sarapan di hotel, perjalanan dimulai dengan sesi foto di Merlion Park dengan latar Marina Bay. Dilanjutkan menjelajahi Flower Dome dan Cloud Forest di Gardens by the Bay, santap siang menu lokal pilihan, serta menikmati panorama malam dan pertunjukan cahaya Spectra di Marina Bay Sands.
+              </p>
+            </article>
+
+            <article class="day-card" data-day="3">
+              <div class="story-kicker" style="margin-bottom: 4px;">Hari 3</div>
+              <h4>Sentosa Island – Universal Studios Singapore – Orchard Road</h4>
+              <p>
+                Hari penuh keceriaan di Sentosa Island! Peserta menikmati beragam wahana seru di Universal Studios Singapore dan berjalan santai di tepi pantai Siloso. Sore harinya kembali ke pusat kota untuk waktu bebas berbelanja di sepanjang Orchard Road.
+              </p>
+            </article>
+
+            <article class="day-card" data-day="4">
+              <div class="story-kicker" style="margin-bottom: 4px;">Hari 4</div>
+              <h4>Haji Lane – Bugis Street – Changi Airport – Jakarta</h4>
+              <p>
+                Setelah sarapan dan check-out hotel, rombongan mengunjungi kawasan warna-warni Haji Lane serta berburu oleh-oleh khas Singapura di Bugis Street. Siang hari diantar menuju Changi Airport untuk penerbangan kembali ke Jakarta.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Right: Deep Emerald Sticky Booking Card -->
+        <aside class="emerald-ticket" aria-label="Pemesanan Paket">
+          <div style="padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px dashed var(--line-light);">
+            <span style="font-size: 0.82rem; color: rgba(246,243,236,0.72);">Harga per peserta dewasa</span>
+            <div style="font-family: var(--font-display); font-size: 2rem; font-weight: 800; color: #f6b27f; line-height: 1.15;">Rp 8.900.000</div>
+            <span style="font-size: 0.82rem; color: rgba(246,243,236,0.72);">Anak (2–11 tahun): Rp 7.200.000</span>
+          </div>
+
+          <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.94rem; margin-bottom: 10px;">Pilih Tanggal Keberangkatan</div>
+          <label class="em-radio">
+            <span style="display: flex; align-items: center; gap: 9px;">
+              <input type="radio" name="v4-date" value="18 – 21 Desember 2026" checked />
+              <span>18 – 21 Des 2026</span>
+            </span>
+            <span style="font-size: 0.78rem; opacity: 0.75;">Sisa 6 kursi</span>
+          </label>
+          <label class="em-radio">
+            <span style="display: flex; align-items: center; gap: 9px;">
+              <input type="radio" name="v4-date" value="15 – 18 Januari 2027" />
+              <span>15 – 18 Jan 2027</span>
+            </span>
+            <span style="font-size: 0.78rem; opacity: 0.75;">Sisa 10 kursi</span>
+          </label>
+          <label class="em-radio">
+            <span style="display: flex; align-items: center; gap: 9px;">
+              <input type="radio" name="v4-date" value="12 – 15 Februari 2027" />
+              <span>12 – 15 Feb 2027</span>
+            </span>
+            <span style="font-size: 0.78rem; opacity: 0.75;">Sisa 8 kursi</span>
+          </label>
+          <label class="em-radio" style="margin-bottom: 22px;">
+            <span style="display: flex; align-items: center; gap: 9px;">
+              <input type="radio" name="v4-date" value="19 – 22 Maret 2027" />
+              <span>19 – 22 Mar 2027</span>
+            </span>
+            <span style="font-size: 0.78rem; opacity: 0.75;">Tersedia</span>
+          </label>
+
+          <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.94rem; margin-bottom: 4px;">Jumlah Peserta</div>
+          <div class="em-step-row">
+            <div>
+              <strong style="display: block; font-size: 0.92rem;">Dewasa</strong>
+              <small style="opacity: 0.72;">12 tahun ke atas</small>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <button type="button" class="em-btn" id="v4-a-min">&minus;</button>
+              <strong id="v4-a-val" style="min-width: 20px; text-align: center;">2</strong>
+              <button type="button" class="em-btn" id="v4-a-add">+</button>
+            </div>
+          </div>
+
+          <div class="em-step-row" style="border-bottom: none;">
+            <div>
+              <strong style="display: block; font-size: 0.92rem;">Anak</strong>
+              <small style="opacity: 0.72;">2 – 11 tahun</small>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <button type="button" class="em-btn" id="v4-c-min">&minus;</button>
+              <strong id="v4-c-val" style="min-width: 20px; text-align: center;">0</strong>
+              <button type="button" class="em-btn" id="v4-c-add">+</button>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; margin: 18px 0 22px; padding-top: 16px; border-top: 1px dashed var(--line-light);">
+            <span style="opacity: 0.8;">Estimasi Total</span>
+            <strong id="v4-total" style="font-family: var(--font-display); font-size: 1.45rem; color: #f6b27f;">Rp 17.800.000</strong>
+          </div>
+
+          <button type="button" id="v4-go-pay" class="btn btn-terracotta" style="width: 100%; padding: 15px;">
+            Lanjut ke Pembayaran
+          </button>
+
+          <div style="text-align: center; margin-top: 16px;">
+            <button type="button" id="v4-open-sk" style="background: none; border: none; color: rgba(246,243,236,0.88); font-size: 0.88rem; cursor: pointer; text-decoration: underline; text-underline-offset: 4px;">
+              Syarat &amp; Ketentuan
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Syarat & Ketentuan -->
+  <div class="modal-backdrop" id="v4-sk-modal" role="dialog" aria-modal="true" aria-labelledby="v4-sk-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="v4-sk-title" style="color: var(--emerald);">Syarat &amp; Ketentuan Renas Tour</h3>
+        <button type="button" class="round-btn" id="v4-sk-close" aria-label="Tutup" style="width: 38px; height: 38px;">&times;</button>
+      </div>
+      <div class="modal-body">
+        <ol>
+          <li><strong>Pendaftaran &amp; Uang Muka:</strong> Kursi dikonfirmasi setelah penyerahan salinan paspor aktif dan pembayaran uang muka minimal 30% dari total harga paket.</li>
+          <li><strong>Pelunasan:</strong> Pelunasan biaya tour wajib dilakukan selambat-lambatnya 14 hari kalender sebelum keberangkatan.</li>
+          <li><strong>Masa Berlaku Paspor:</strong> Paspor peserta wajib berlaku minimal 6 bulan terhitung sejak tanggal kepulangan ke Indonesia.</li>
+          <li><strong>Pembatalan:</strong> Pembatalan &gt;30 hari sebelum berangkat dikenakan potongan 20%; 15–29 hari sebesar 50%; kurang dari 14 hari tidak dapat dikembalikan kecuali dialihkan ke peserta pengganti.</li>
+          <li><strong>Penyesuaian Jadwal:</strong> Urutan kunjungan itinerary dapat menyesuaikan kondisi cuaca atau operasional maskapai tanpa mengurangi destinasi utama.</li>
+          <li><strong>Fasilitas Termasuk:</strong> Tiket pesawat PP Singapore Airlines, bagasi tercatat, hotel bintang 4, transportasi AC, tiket masuk objek utama, dan pendampingan tour leader.</li>
+        </ol>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-emerald" id="v4-sk-ok">Saya Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    // Photo Slider
+    (function initV4DetailSlider() {
+      const imgs = document.querySelectorAll('#v4-carousel img');
+      const thumbs = document.querySelectorAll('#v4-thumbs .d-thumb');
+      let i = 0;
+      function show(n) {
+        imgs[i].classList.remove('active');
+        thumbs[i].classList.remove('active');
+        i = (n + imgs.length) % imgs.length;
+        imgs[i].classList.add('active');
+        thumbs[i].classList.add('active');
+      }
+      document.getElementById('v4-prev').addEventListener('click', () => show(i - 1));
+      document.getElementById('v4-next').addEventListener('click', () => show(i + 1));
+      thumbs.forEach((b) => b.addEventListener('click', () => show(Number(b.dataset.i))));
+    })();
+
+    // Day-by-day Itinerary Filter
+    (function initDayTabs() {
+      const tabs = document.querySelectorAll('#day-filter-tabs .chip-tab');
+      const cards = document.querySelectorAll('#itinerary-cards .day-card');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const day = tab.dataset.day;
+          tabs.forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          cards.forEach((card) => {
+            card.style.display = day === 'all' || card.dataset.day === day ? '' : 'none';
+          });
+        });
+      });
+    })();
+
+    // Participant Steppers & Calculator
+    (function initV4Calc() {
+      const ADULT = 8900000, CHILD = 7200000;
+      let a = 2, c = 0;
+      const aEl = document.getElementById('v4-a-val');
+      const cEl = document.getElementById('v4-c-val');
+      const tot = document.getElementById('v4-total');
+
+      function update() {
+        aEl.textContent = a;
+        cEl.textContent = c;
+        tot.textContent = formatIDR(a * ADULT + c * CHILD);
+      }
+
+      document.getElementById('v4-a-min').addEventListener('click', () => { if (a > 1) { a--; update(); } });
+      document.getElementById('v4-a-add').addEventListener('click', () => { if (a < 15) { a++; update(); } });
+      document.getElementById('v4-c-min').addEventListener('click', () => { if (c > 0) { c--; update(); } });
+      document.getElementById('v4-c-add').addEventListener('click', () => { if (c < 10) { c++; update(); } });
+
+      document.getElementById('v4-go-pay').addEventListener('click', () => {
+        const date = document.querySelector('input[name="v4-date"]:checked')?.value || '18 – 21 Desember 2026';
+        try {
+          sessionStorage.setItem('renasV4Booking', JSON.stringify({
+            title: 'Singapore Iconic Discovery 4H3M',
+            airline: 'Singapore Airlines',
+            duration: '4 Hari 3 Malam',
+            date,
+            adults: a,
+            children: c,
+            total: a * ADULT + c * CHILD
+          }));
+        } catch (e) {}
+        window.location.href = 'payment.html';
+      });
+      update();
+    })();
+
+    // Syarat & Ketentuan Modal
+    (function initV4SkModal() {
+      const m = document.getElementById('v4-sk-modal');
+      const close = () => m.classList.remove('open');
+      document.getElementById('v4-open-sk').addEventListener('click', () => m.classList.add('open'));
+      document.getElementById('v4-sk-close').addEventListener('click', close);
+      document.getElementById('v4-sk-ok').addEventListener('click', close);
+      m.addEventListener('click', (e) => { if (e.target === m) close(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    })();
+  </script>
+</body>
+</html>

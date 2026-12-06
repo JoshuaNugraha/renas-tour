@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery Perjalanan — Renas Tour</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="gallery">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="sub-hero-shell">
+      <div class="sub-hero">
+        <img src="../assets/images/vietnam-hoian.jpg" alt="Gallery Renas Tour" />
+        <div class="sub-hero-content">
+          <h1>Gallery <span class="serif" style="color: var(--amber-light);">Momen</span></h1>
+          <p>
+            Jejak perjalanan, lanskap ikonik, dan kebersamaan hangat para sahabat Renas Tour di berbagai sudut Asia Tenggara.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 44px;">
+      <div class="container">
+        <div style="display: flex; justify-content: center; margin-bottom: 34px;">
+          <div class="pill-tabs" id="v2-gal-tabs">
+            <button type="button" class="pill-tab active" data-filter="All">Semua</button>
+            <button type="button" class="pill-tab" data-filter="Singapore">Singapore</button>
+            <button type="button" class="pill-tab" data-filter="Thailand">Thailand</button>
+            <button type="button" class="pill-tab" data-filter="Vietnam">Vietnam</button>
+            <button type="button" class="pill-tab" data-filter="Peserta">Momen Peserta</button>
+          </div>
+        </div>
+
+        <div class="bento-gallery" id="v2-bento-gallery">
+          <figure class="bento-photo span-8" data-cat="Singapore">
+            <img src="../assets/images/singapore-hero.jpg" alt="Marina Bay Sands Senja" />
+            <figcaption class="bento-cap">
+              <h4>Senja di Marina Bay Sands</h4>
+              <span>Singapura</span>
+            </figcaption>
+          </figure>
+
+          <figure class="bento-photo" data-cat="Singapore">
+            <img src="../assets/images/singapore-jewel.jpg" alt="Jewel Changi Rain Vortex" />
+            <figcaption class="bento-cap">
+              <h4>Jewel Changi Rain Vortex</h4>
+              <span>Singapura</span>
+            </figcaption>
+          </figure>
+
+          <figure class="bento-photo" data-cat="Thailand">
+            <img src="../assets/images/thailand-hero.jpg" alt="Wat Arun Bangkok" />
+            <figcaption class="bento-cap">
+              <h4>Siluet Senja Wat Arun</h4>
+              <span>Bangkok, Thailand</span>
+            </figcaption>
+          </figure>
+
+          <figure class="bento-photo" data-cat="Peserta">
+            <img src="../assets/images/travelers-group.jpg" alt="Rombongan Sahabat Renas Tour" />
+            <figcaption class="bento-cap">
+              <h4>Kebersamaan Peserta Tour</h4>
+              <span>Momen Peserta</span>
+            </figcaption>
+          </figure>
+
+          <figure class="bento-photo" data-cat="Thailand">
+            <img src="../assets/images/thailand-island.jpg" alt="Phi Phi Island Thailand" />
+            <figcaption class="bento-cap">
+              <h4>Laguna Toska Phi Phi</h4>
+              <span>Phuket, Thailand</span>
+            </figcaption>
+          </figure>
+
+          <figure class="bento-photo span-6" data-cat="Vietnam">
+            <img src="../assets/images/vietnam-hero.jpg" alt="Ha Long Bay Vietnam" />
+            <figcaption class="bento-cap">
+              <h4>Pagi Berkabut di Ha Long Bay</h4>
+              <span>Ha Long, Vietnam</span>
+            </figcaption>
+          </figure>
+
+          <figure class="bento-photo span-6" data-cat="Vietnam">
+            <img src="../assets/images/vietnam-hoian.jpg" alt="Lampion Hoi An" />
+            <figcaption class="bento-cap">
+              <h4>Malam Lampion Hoi An</h4>
+              <span>Hoi An, Vietnam</span>
+            </figcaption>
+          </figure>
+
+          <figure class="bento-photo span-8" data-cat="Vietnam">
+            <img src="../assets/images/vietnam-danang.jpg" alt="Golden Bridge Da Nang" />
+            <figcaption class="bento-cap">
+              <h4>Golden Bridge Ba Na Hills</h4>
+              <span>Da Nang, Vietnam</span>
+            </figcaption>
+          </figure>
+
+          <figure class="bento-photo" data-cat="Singapore">
+            <img src="../assets/images/singapore-hero.jpg" alt="Gardens by the Bay" />
+            <figcaption class="bento-cap">
+              <h4>Cahaya Supertree Grove</h4>
+              <span>Singapura</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal with Prev/Next -->
+  <div class="modal-overlay" id="v2-lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau Foto">
+    <div style="position: relative; max-width: 92vw; text-align: center;">
+      <img src="" alt="" id="lb-img" style="max-width: 88vw; max-height: 78vh; border-radius: 20px; box-shadow: var(--shadow-elevated);" />
+      <p id="lb-cap" style="color: #fff; margin-top: 14px; font-weight: 600;"></p>
+      <button type="button" class="close-x" id="lb-close" aria-label="Tutup" style="position: absolute; top: -16px; right: -16px;">&times;</button>
+      <div style="display: flex; justify-content: center; gap: 12px; margin-top: 14px;">
+        <button type="button" class="circle-btn" id="lb-prev" aria-label="Foto sebelumnya">&larr;</button>
+        <button type="button" class="circle-btn" id="lb-next" aria-label="Foto berikutnya">&rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    (function initV2Gallery() {
+      const tabs = document.querySelectorAll('#v2-gal-tabs .pill-tab');
+      const items = Array.from(document.querySelectorAll('#v2-bento-gallery .bento-photo'));
+      const lb = document.getElementById('v2-lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbCap = document.getElementById('lb-cap');
+      let visibleItems = items;
+      let cur = 0;
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const f = tab.dataset.filter;
+          tabs.forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          items.forEach((item) => {
+            item.style.display = f === 'All' || item.dataset.cat === f ? '' : 'none';
+          });
+          visibleItems = items.filter((item) => item.style.display !== 'none');
+        });
+      });
+
+      function openAt(index) {
+        cur = (index + visibleItems.length) % visibleItems.length;
+        const fig = visibleItems[cur];
+        const img = fig.querySelector('img');
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lbCap.textContent = fig.querySelector('h4')?.textContent || '';
+        lb.classList.add('open');
+      }
+
+      items.forEach((item) => {
+        item.addEventListener('click', () => {
+          const i = visibleItems.indexOf(item);
+          if (i >= 0) openAt(i);
+        });
+      });
+
+      const close = () => lb.classList.remove('open');
+      document.getElementById('lb-close').addEventListener('click', close);
+      document.getElementById('lb-prev').addEventListener('click', () => openAt(cur - 1));
+      document.getElementById('lb-next').addEventListener('click', () => openAt(cur + 1));
+      lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+      document.addEventListener('keydown', (e) => {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowLeft') openAt(cur - 1);
+        if (e.key === 'ArrowRight') openAt(cur + 1);
+      });
+    })();
+  </script>
+</body>
+</html>
